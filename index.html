@@ -1,70 +1,11 @@
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>나루브릿지 그룹 | NAROO Bridge Group</title>
-<meta name="description" content="주식회사 나루브릿지, 나루오피스, 나루프린팅">
-<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" rel="stylesheet">
-<style>
-  :root{
-    --red:#c8102e;
-    --ink:#0e0e10;
-    --white:#ffffff;
-  }
-  *{box-sizing:border-box;}
-  html,body{margin:0;height:100%;background:#000;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Malgun Gothic',sans-serif;}
-  .stage{position:relative;width:100%;height:100vh;min-height:560px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;}
-  video.bg{position:absolute;top:50%;left:50%;min-width:100%;min-height:100%;width:auto;height:auto;transform:translate(-50%,-50%);object-fit:cover;z-index:0;}
-  .overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.35) 0%,rgba(0,0,0,0.25) 40%,rgba(0,0,0,0.75) 100%);z-index:1;}
-  .content{position:relative;z-index:2;text-align:center;color:#fff;padding:24px;width:100%;max-width:760px;}
-  .logo{font-size:15px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;opacity:.9;margin-bottom:18px;}
-  .logo span{color:var(--red);}
-  h1{font-size:clamp(26px,4.2vw,44px);font-weight:800;letter-spacing:-0.02em;margin:0 0 12px;line-height:1.3;}
-  p.sub{font-size:15px;opacity:.85;margin:0 0 40px;}
-
-  .nav-cards{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;padding:0 8px;}
-  .nav-card{background:rgba(255,255,255,0.08);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,0.25);border-radius:16px;padding:22px 26px;min-width:180px;flex:1;max-width:220px;text-decoration:none;color:#fff;transition:transform .2s ease, background .2s ease;}
-  .nav-card:hover{background:rgba(255,255,255,0.16);transform:translateY(-3px);}
-  .nav-card .name{font-size:16px;font-weight:800;margin-bottom:6px;}
-  .nav-card .desc{font-size:12.5px;opacity:.75;}
-
-  .scroll-hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:2;color:#fff;opacity:.6;font-size:12px;letter-spacing:.05em;}
-
-  @media (max-width:640px){
-    .nav-cards{flex-direction:column;align-items:center;}
-    .nav-card{max-width:280px;width:100%;}
-  }
-</style>
-</head>
-<body>
-
-<section class="stage">
-  <video class="bg" autoplay muted loop playsinline>
-    <source src="______________________________.mp4" type="video/mp4">
-  </video>
-  <div class="overlay"></div>
-  <div class="content">
-    <div class="logo">NAROO <span>BRIDGE</span> GROUP</div>
-    <h1>나루브릿지가 만들어가는<br>세 가지 이야기</h1>
-    <p class="sub">경영컨설팅부터 공간, 제작까지 — 아래에서 원하는 곳으로 이동하세요.</p>
-
-    <div class="nav-cards">
-      <a class="nav-card" href="https://company.naroobridge.com" target="_blank" rel="noopener">
-        <div class="name">(주)나루브릿지</div>
-        <div class="desc">경영컨설팅</div>
-      </a>
-      <a class="nav-card" href="https://naroooffice1.naroobridge.com" target="_blank" rel="noopener">
-        <div class="name">나루오피스</div>
-        <div class="desc">시간제 예약 오피스</div>
-      </a>
-      <a class="nav-card" href="printing.html">
-        <div class="name">나루프린팅</div>
-        <div class="desc">제작·프린팅</div>
-      </a>
-    </div>
-  </div>
-</section>
-
-</body>
-</html>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>나루브릿지 | 경영컨설팅 · AI 기업운영시스템</title><meta name="description" content="경영의 방향을 잡고 AI로 실행을 연결합니다. 경영컨설팅과 Claude Code 기반 AI 기업운영시스템. 기본 구축 300만원, 부가세·사용료 별도."><link rel="canonical" href="https://www.naroobridge.com/"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css"><link rel="stylesheet" href="assets/home.css"></head><body>
+<a class="skip" href="#main">본문 바로가기</a><header><a class="brand" href="index.html">NAROO<span>BRIDGE</span></a><nav aria-label="주요 메뉴"><a href="#consulting">경영컨설팅</a><a href="ai-system.html">AI 기업운영시스템</a><a href="#contact">상담 안내 ↗</a></nav></header>
+<main id="main"><section class="hero"><video class="bg" autoplay muted loop playsinline aria-hidden="true"><source src="______________________________.mp4" type="video/mp4"></video><div class="shade"></div><div class="hero-inner"><p class="eyebrow">NAROO BRIDGE · BUSINESS & AI</p><h1>경영을 설계하고,<br><span>AI로 실행합니다.</span></h1><p class="lead">회사의 수익구조부터 매일의 실무까지.<br>더 적은 부담으로, 더 나은 운영을 만듭니다.</p><a class="button" href="#business">두 가지 사업 살펴보기 ↓</a><p class="hero-bottom">경영컨설팅 &nbsp; / &nbsp; AI 기업운영시스템</p></div><button class="video-toggle" type="button">영상 일시정지</button></section>
+<section id="business" class="wrap business"><p class="eyebrow red">OUR BUSINESS</p><h2>회사에 필요한 변화,<br>두 가지 전문 영역으로.</h2><p class="intro">무엇을 바꿀지 진단하고, 어떻게 일할지 구체적으로 만듭니다.</p><div class="grid">
+<article id="consulting" class="card"><p class="eyebrow">01 / MANAGEMENT CONSULTING</p><h3>경영컨설팅</h3><p class="card-lead">우리 회사는<br>어디에서 이익을 놓치고 있을까요?</p><p>직무·원가·업무 흐름을 분석하고,<br>경영 판단에 필요한 기준을 세웁니다.</p><ul><li>직무 분석과 조직·업무 체계 정비</li><li>원가·수익구조 분석</li><li>ERP 운영 최적화와 회계시스템 구축</li><li>사업계획 수립과 실행 방향 설계</li></ul><a class="card-link" href="https://company.naroobridge.com/">경영컨설팅 자세히 보기 ↗</a></article>
+<article class="card ai"><p class="eyebrow">02 / AI BUSINESS OPERATIONS</p><h3>AI 기업운영시스템</h3><p class="card-lead">직원을 더 뽑기 전에,<br>우리 회사에 AI 팀을 만드세요.</p><p>Claude Code와 회사 자료를 연결해<br>업무별 AI가 실무를 수행하는 환경을 구축합니다.</p><ul><li>영업·바이어 상담·제안·견적</li><li>자사몰·상품페이지 구축 및 관리</li><li>디자인·영상·광고 마케팅</li><li>재무자료·회사 문서·대표 보고</li></ul><p class="price">기본 구축 <strong>300만원</strong><small>부가세·구독 및 사용료 별도</small></p><a class="card-link" href="ai-system.html">AI 운영시스템 자세히 보기 ↗</a></article></div></section>
+<section class="connection"><div class="wrap"><p class="eyebrow">FROM STRATEGY TO DAILY WORK</p><h2>좋은 계획이<br>매일의 업무가 되도록.</h2><p class="intro">컨설팅으로 운영의 기준을 세우고,<br>AI 시스템으로 반복 업무를 연결합니다.</p><ol class="flow"><li><span>01 · 진단</span><h3>회사의 일을 봅니다.</h3><p>목표, 업무, 비용과 자료를<br>함께 살펴봅니다.</p></li><li><span>02 · 설계</span><h3>바꿀 방식을 정합니다.</h3><p>사람이 판단할 일과<br>시스템에 맡길 일을 나눕니다.</p></li><li><span>03 · 실행</span><h3>실제 업무에 적용합니다.</h3><p>합의한 범위를 구축하고<br>시험·교육·인계로 이어갑니다.</p></li></ol><p class="note">경영컨설팅과 AI 시스템 구축은 각각 상담·계약할 수 있습니다. 연계 수행 범위와 비용은 상담 후 확정합니다.</p></div></section>
+<section class="wrap results"><div><p class="eyebrow red">LESS REPETITION. MORE FOCUS.</p><h2>대표님의 시간을,<br>중요한 결정에.</h2><p class="intro">찾고, 옮기고, 다시 만드는 실무를 줄여<br>고객과 매출에 집중할 여유를 만듭니다.</p><a class="text-link" href="ai-system.html#results">AI 업무 결과물 예시 보기 ↗</a></div><figure><img src="assets/ai-design.webp" alt="가상 제품을 활용한 광고 이미지와 디자인 결과물 예시" width="1536" height="1024" loading="lazy"><figcaption>AI 생성 디자인 시안 · 실제 고객 납품 실적이 아닙니다.</figcaption></figure></section>
+<section id="contact" class="contact"><div class="wrap"><p class="eyebrow">LET’S TALK ABOUT YOUR BUSINESS</p><h2>지금 우리 회사에<br>필요한 것부터 이야기하세요.</h2><div class="contact-grid"><a href="https://company.naroobridge.com/"><small>업무·원가·경영 체계 개선</small><strong>경영컨설팅 상담 안내 ↗</strong><span>경영컨설팅 사이트에서 확인하세요.</span></a><div><small>AI 기업운영시스템 도입 상담</small><a class="phone" href="tel:01034502691">010-3450-2691</a><a class="email" href="mailto:dchseo@daum.net">dchseo@daum.net</a></div></div></div></section></main>
+<footer class="wrap"><a class="brand" href="index.html">NAROO<span>BRIDGE</span></a><p>경영컨설팅 · AI 기업운영시스템</p><small>© 2026 NAROO Bridge. All rights reserved.</small></footer>
+<script>const video=document.querySelector('.bg'),button=document.querySelector('.video-toggle');function label(){button.textContent=video.paused?'영상 재생':'영상 일시정지';button.setAttribute('aria-label','배경 '+button.textContent);}button.addEventListener('click',()=>{if(video.paused)video.play().catch(label);else video.pause();});video.addEventListener('play',label);video.addEventListener('pause',label);if(matchMedia('(prefers-reduced-motion: reduce)').matches){video.autoplay=false;video.pause();}label();</script></body></html>
