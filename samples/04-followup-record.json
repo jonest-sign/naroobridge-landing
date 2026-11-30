@@ -1,0 +1,26 @@
+{
+  "purpose": "설명용 상담 기록 예시",
+  "record_id": "DEMO-001",
+  "product_id": "DEMO-T500",
+  "sample_quantity": 2,
+  "initial_order_quantity": 500,
+  "status": "회신 초안 준비 / 운영자 검수 대기",
+  "sent": false,
+  "confirmed_price": null,
+  "confirmed_delivery_date": null,
+  "open_questions": [
+    "배송지",
+    "희망 일정",
+    "단가",
+    "재고",
+    "샘플 비용",
+    "운송비",
+    "납기"
+  ],
+  "references": [
+    "01-product-source.json",
+    "02-buyer-inquiry.txt",
+    "03-reply-draft.txt"
+  ],
+  "next_action": "확인사항 검토 후 회신 발송 여부 결정"
+}
