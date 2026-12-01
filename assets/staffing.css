@@ -1,0 +1,28 @@
+.v5-ai .ai-hero-layout h1{font-size:clamp(2.7rem,4.2vw,3.85rem);line-height:1.22}
+.v5-ai .hero-explain{color:#52636b;font-size:1.0625rem}
+.v5-ai .brief-label{font-size:.875rem;letter-spacing:.02em;color:#5c6b71}
+.v5-ai .brief-layer>span{font-size:.875rem;color:#596e70}
+.v5-ai .brief-layer.accented>span{color:#e1bbc7}
+.v5-ai .role-tags span{font-size:.875rem}
+.v5-ai .hero-brief>p{font-size:.875rem;color:#617078}
+.staffing-section .v-section-head{align-items:flex-start}
+.staffing-section .v-section-head h2{font-size:clamp(2rem,3.3vw,2.8rem)}
+.staffing-section .v-section-head>p{max-width:360px;padding-top:38px}
+.staffing-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0;margin:0;list-style:none;counter-reset:staffing-step;border-top:1px solid #9aa9ac}
+.staffing-steps li{padding:30px 24px 28px 0;position:relative;counter-increment:staffing-step}
+.staffing-steps li+li{border-left:1px solid #d9dedf;padding-left:24px}
+.staffing-steps li>span{display:flex;align-items:center;gap:12px;color:#982b49;font-size:.9375rem;font-weight:600}
+.staffing-steps li>span:before{content:counter(staffing-step,decimal-leading-zero);font-size:.875rem;color:#6b7b81;font-variant-numeric:tabular-nums}
+.staffing-steps h3{font-size:1.5rem;line-height:1.45;margin:24px 0 17px;letter-spacing:-.04em}
+.staffing-steps p{font-size:1rem;line-height:1.85;color:#52636b}
+.staffing-steps small{display:block;font-size:.875rem;line-height:1.7;color:#54666c;border-top:1px solid #e3e7e7;margin-top:22px;padding-top:15px}
+.staffing-economics{display:grid;grid-template-columns:.85fr 1.15fr;gap:48px;background:#172932;color:#fff;padding:38px 44px;margin-top:28px}
+.staffing-economics .v-eyebrow{font-size:.875rem;letter-spacing:.02em;color:#e0b6c3;margin-bottom:17px}
+.staffing-economics h3{font-size:1.75rem;line-height:1.4}
+.staffing-equation{font-size:1.125rem;line-height:1.8}
+.staffing-equation span{display:block;color:#d4dfe1}
+.staffing-equation strong{display:block;border-top:1px solid #ffffff40;margin-top:12px;padding-top:12px;font-size:1.375rem;color:#fff}
+.staffing-economics .staffing-cost-note{font-size:.875rem;line-height:1.8;color:#bdcbd0;margin-top:17px}
+.v5-ai .cost-check>.v-note:last-child{font-size:.875rem;color:#596b73}
+@media(max-width:1100px){.staffing-section .v-section-head>p{padding-top:0;max-width:none}.staffing-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.staffing-steps li{padding:28px}.staffing-steps li+li{padding-left:28px}.staffing-steps li:nth-child(3){border-left:0}.staffing-steps li:nth-child(n+3){border-top:1px solid #d9dedf}.staffing-economics{gap:30px;padding:32px}.v5-ai .ai-hero-layout h1{font-size:clamp(2.5rem,5vw,3.5rem)}}
+@media(max-width:580px){.v5-ai .ai-hero-layout h1{font-size:clamp(2rem,8vw,2.65rem)}.v5-ai .ai-hero-layout{padding-top:42px}.v5-ai .v-lead br,.v5-ai .hero-explain br{display:none}.staffing-section .v-section-head h2{font-size:1.875rem}.staffing-steps{grid-template-columns:1fr}.staffing-steps li,.staffing-steps li+li{padding:24px 0;border-left:0}.staffing-steps li+li{border-top:1px solid #d9dedf}.staffing-steps h3{margin:15px 0 12px;font-size:1.375rem}.staffing-steps h3 br{display:none}.staffing-economics{grid-template-columns:1fr;gap:26px;padding:27px 23px}.staffing-economics h3{font-size:1.6rem}.staffing-economics h3 br{display:none}.staffing-equation{font-size:1rem}.staffing-equation strong{font-size:1.2rem}.staffing-cost-note br{display:none}}
