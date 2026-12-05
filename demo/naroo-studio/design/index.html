@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="NAROO STUDIO 가상 브랜드 시연에서 실제 제작한 배너, 상품 상세페이지, 소셜 콘텐츠와 브랜드보드를 확인하세요.">
+  <title>디자인 결과 모음 | NAROO STUDIO</title>
+  <style>
+    :root{--paper:#f4f1ea;--ink:#242823;--charcoal:#3c4139;--accent:#9e4d38;--muted:#62675f;--line:#d8d1c2;--white:#faf8f3}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:130px}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",sans-serif;font-size:18px;line-height:1.7;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    img{display:block;max-width:100%;height:auto}
+    figure,h1,h2,h3,p{margin:0}
+    button,a,summary{-webkit-tap-highlight-color:transparent}
+    a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
+    .skip{position:fixed;left:18px;top:-100px;z-index:20;background:var(--ink);color:white;padding:12px 18px}
+    .skip:focus{top:12px}
+    .wrap{width:min(1280px,calc(100% - 80px));margin-inline:auto}
+    .site-head{position:sticky;top:0;z-index:10;background:rgba(244,241,234,.97);border-bottom:1px solid var(--line)}
+    .head-inner{min-height:94px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{font-family:Georgia,"Times New Roman",serif;font-size:23px;letter-spacing:.21em;line-height:1.3}
+    .head-right{display:flex;align-items:center;gap:27px;flex-wrap:wrap;justify-content:flex-end}
+    .demo-tag{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--accent);border-radius:999px;padding:5px 12px;color:var(--accent);font-size:14px;white-space:nowrap}
+    .demo-tag::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+    .head-link{font-size:15px;border-bottom:1px solid transparent;padding:6px 0}
+    .head-link:hover{border-color:var(--ink)}
+    .intro{padding:64px 0 38px}
+    .eyebrow{font-size:13px;letter-spacing:.16em;color:var(--accent);margin-bottom:15px;font-weight:700}
+    h1{font-size:clamp(32px,4.1vw,52px);line-height:1.35;letter-spacing:-.055em;font-weight:600;word-break:keep-all}
+    .intro p{margin-top:20px;color:var(--muted);font-size:19px;word-break:keep-all}
+    .section-nav{display:flex;flex-wrap:wrap;gap:12px 26px;padding:24px 0 30px;font-size:16px}
+    .section-nav a{padding:5px 0;border-bottom:1px solid var(--line)}
+    .section-nav a:hover{border-color:var(--accent);color:var(--accent)}
+    .section{padding-top:68px;scroll-margin-top:120px}
+    .section.first{padding-top:0}
+    .section-heading{display:flex;align-items:baseline;justify-content:space-between;gap:20px;margin-bottom:22px}
+    .section-heading h2{font-size:clamp(24px,2.3vw,30px);line-height:1.4;letter-spacing:-.04em;font-weight:600;word-break:keep-all}
+    .section-heading p{font-size:16px;color:var(--muted);text-align:right}
+    .image-link{display:block;background:var(--white);border:1px solid var(--line)}
+    .image-link:hover{border-color:#a7a695}
+    .image-link img{width:100%}
+    .image-note{font-size:15px;color:var(--muted);margin:13px 0 0}
+    .caption{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;padding:20px 0 0}
+    .caption h3{font-size:20px;line-height:1.5;letter-spacing:-.025em;font-weight:600}
+    .caption p{font-size:15px;color:var(--muted);margin-top:5px}
+    .actions{display:flex;flex-wrap:wrap;gap:9px;flex-shrink:0}
+    .action{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:8px 15px;border:1px solid var(--line);font-size:15px;background:transparent;white-space:nowrap}
+    .action:hover{border-color:var(--charcoal);background:var(--white)}
+    .action.dark{border-color:var(--charcoal);background:var(--charcoal);color:var(--white)}
+    .action.dark:hover{background:var(--ink)}
+    .arrow{font-size:18px;line-height:1}
+    .compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
+    .compare>*{min-width:0}
+    .version{display:flex;align-items:baseline;gap:13px;margin-bottom:13px}
+    .version b{font-size:16px;font-weight:600}
+    .version span{font-size:14px;color:var(--muted)}
+    .version .current{color:var(--accent)}
+    .compare .caption{display:block}
+    .compare .actions{margin-top:16px}
+    .change-note{margin-top:25px;padding:17px 0;border-block:1px solid var(--line);font-size:17px;color:var(--charcoal);word-break:keep-all}
+    .change-note strong{font-weight:600;color:var(--accent)}
+    .content-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px;align-items:start}
+    .content-grid>*{min-width:0}
+    .content-grid .caption{display:block}
+    .content-grid .actions{margin-top:16px}
+    .detail-preview{aspect-ratio:4/5;overflow:hidden;position:relative}
+    .detail-preview img{height:100%;width:100%;object-fit:cover;object-position:top}
+    .preview-label{position:absolute;left:18px;bottom:18px;background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:7px 12px;font-size:14px}
+    details{margin-top:20px;border-top:1px solid var(--line)}
+    summary{cursor:pointer;padding:13px 0;font-size:16px;list-style-position:inside;color:var(--charcoal)}
+    .full-detail{border:1px solid var(--line);background:var(--paper)}
+    .full-detail img{width:100%}
+    .board .image-link{max-width:1100px;margin-inline:auto}
+    .board .caption{max-width:1100px;margin-inline:auto}
+    .footer{margin-top:88px;border-top:1px solid var(--line);padding:32px 0 46px;color:var(--muted);font-size:15px}
+    .footer strong{font-weight:600;color:var(--charcoal)}
+    .footer p+p{margin-top:9px}
+    .footer-links{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:22px;color:var(--ink)}
+    .footer-links a{padding:5px 0;border-bottom:1px solid var(--line)}
+    @media(max-width:800px){
+      .wrap{width:calc(100% - 40px)}
+      .head-inner{min-height:90px;gap:12px}
+      .brand{font-size:18px;letter-spacing:.16em}
+      .head-right{gap:8px 18px}
+      .head-link{display:none}
+      .demo-tag{font-size:12px;padding:5px 9px}
+      .intro{padding:40px 0 23px}
+      .intro p{font-size:17px;margin-top:15px}
+      .section-nav{gap:10px 22px;font-size:15px;padding:20px 0 29px}
+      .section{padding-top:48px}
+      .section-heading{display:block;margin-bottom:18px}
+      .section-heading p{margin-top:9px;text-align:left;font-size:15px}
+      .caption{display:block;padding-top:16px}
+      .caption h3{font-size:19px}
+      .caption .actions{margin-top:15px}
+      .compare,.content-grid{grid-template-columns:minmax(0,1fr);gap:32px}
+      .change-note{font-size:16px}
+      .footer{margin-top:56px;font-size:14px}
+      .preview-label{left:12px;bottom:12px;font-size:13px}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#main">디자인 결과로 바로가기</a>
+  <header class="site-head">
+    <div class="wrap head-inner">
+      <a class="brand" href="#top" aria-label="NAROO STUDIO 디자인 모음 맨 위">NAROO STUDIO</a>
+      <div class="head-right">
+        <a class="head-link" href="../store/index.html">자사몰 시연 ↗</a>
+        <span class="demo-tag">가상 브랜드 시연</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <div class="intro">
+      <div class="eyebrow">DESIGN COLLECTION</div>
+      <h1>브랜드를 이루는 디자인.</h1>
+      <p>같은 상품 자료로 제작한 배너, 상세페이지, 소셜 콘텐츠와 브랜드보드입니다.<br>완성된 PNG와 수정 전후 결과를 직접 확인하세요.</p>
+    </div>
+    <nav class="section-nav" aria-label="디자인 종류 바로가기">
+      <a href="#latest">수정한 배너</a>
+      <a href="#comparison">수정 전후</a>
+      <a href="#content">상세페이지·소셜</a>
+      <a href="#brandboard">브랜드보드</a>
+    </nav>
+
+    <section class="section first" id="latest" aria-labelledby="latest-title">
+      <div class="section-heading">
+        <h2 id="latest-title">수정 요청을 반영한 배너</h2>
+        <p>실제 제작 파일 · 1440 × 600 px</p>
+      </div>
+      <a class="image-link" href="banner-v2.png" target="_blank" rel="noopener" aria-label="수정한 배너 PNG 원본 새 창에서 보기">
+        <img src="banner-v2.png" width="1440" height="600" alt="오늘의 물건, 하나의 가방 문구와 적갈색 제품 보기 버튼으로 수정한 NAROO STUDIO 배너">
+      </a>
+      <div class="caption">
+        <div><h3>오늘의 물건, 하나의 가방.</h3><p>제목은 짧게, 제품 보기 버튼은 더 선명하게 바꿨습니다.</p></div>
+        <div class="actions">
+          <a class="action" href="banner-v2.png" target="_blank" rel="noopener">이미지 열기 <span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="action dark" href="banner-v2.png" download="naroo-studio-banner-v2.png">PNG 다운로드 <span class="arrow" aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="comparison" aria-labelledby="comparison-title">
+      <div class="section-heading"><h2 id="comparison-title">수정 전과 후, 나란히 확인하세요.</h2></div>
+      <div class="compare">
+        <figure>
+          <div class="version"><b>수정 전</b><span>배너 v1 · 보존된 원본</span></div>
+          <a class="image-link" href="banner.png" target="_blank" rel="noopener" aria-label="수정 전 배너 PNG 원본 새 창에서 보기"><img src="banner.png" width="1440" height="600" loading="lazy" alt="덜어낸 디자인, 넉넉한 하루 문구와 테두리형 제품 보기 버튼의 원본 배너"></a>
+          <figcaption class="caption"><h3>덜어낸 디자인, 넉넉한 하루.</h3><div class="actions"><a class="action" href="banner.png" target="_blank" rel="noopener">이미지 열기 ↗</a><a class="action" href="banner.png" download="naroo-studio-banner-v1.png">PNG 다운로드 ↓</a></div></figcaption>
+        </figure>
+        <figure>
+          <div class="version"><b class="current">수정 후</b><span>배너 v2 · 요청 반영</span></div>
+          <a class="image-link" href="banner-v2.png" target="_blank" rel="noopener" aria-label="수정 후 배너 PNG 원본 새 창에서 보기"><img src="banner-v2.png" width="1440" height="600" loading="lazy" alt="제목과 제품 보기 버튼을 변경한 수정 후 배너"></a>
+          <figcaption class="caption"><h3>오늘의 물건, 하나의 가방.</h3><div class="actions"><a class="action" href="banner-v2.png" target="_blank" rel="noopener">이미지 열기 ↗</a><a class="action" href="banner-v2.png" download="naroo-studio-banner-v2.png">PNG 다운로드 ↓</a></div></figcaption>
+        </figure>
+      </div>
+      <p class="change-note"><strong>달라진 부분</strong>은 제목과 버튼입니다. 제품 사진, 가격 39,000원과 상품 정보는 유지했습니다.</p>
+    </section>
+
+    <section class="section" id="content" aria-labelledby="content-title">
+      <div class="section-heading"><h2 id="content-title">판매 화면부터 소셜 콘텐츠까지</h2><p>실제 제작한 상세페이지와 피드 이미지</p></div>
+      <div class="content-grid">
+        <figure>
+          <a class="image-link detail-preview" href="detail.png" target="_blank" rel="noopener" aria-label="긴 상품 상세페이지 PNG 전체 새 창에서 보기">
+            <img src="detail.png" width="1080" height="4652" loading="lazy" alt="에브리데이 캔버스 토트의 사진, 소재, 크기를 정리한 긴 상품 상세페이지 상단 미리보기">
+            <span class="preview-label">상단 미리보기 · 전체 이미지 열기 ↗</span>
+          </a>
+          <figcaption class="caption"><h3>상품 상세페이지</h3><p>1080 × 4652 px · 사진, 특징, 상품 규격을 한 흐름으로</p><div class="actions"><a class="action" href="detail.png" target="_blank" rel="noopener">전체 이미지 열기 ↗</a><a class="action dark" href="detail.png" download="naroo-studio-product-detail.png">PNG 다운로드 ↓</a></div></figcaption>
+          <details>
+            <summary>이 페이지에서 상세페이지 전체 펼쳐보기</summary>
+            <div class="full-detail"><img src="detail.png" width="1080" height="4652" loading="lazy" alt="제품명, 가격 39,000원, 면 100% 캔버스 소재와 36×30×12cm 크기를 담은 상세페이지 전체"></div>
+          </details>
+        </figure>
+        <figure>
+          <a class="image-link" href="social.png" target="_blank" rel="noopener" aria-label="소셜 콘텐츠 PNG 원본 새 창에서 보기"><img src="social.png" width="1080" height="1350" loading="lazy" alt="제품 사진과 덜어낸 디자인, 넉넉한 하루 슬로건이 담긴 NAROO STUDIO 소셜 콘텐츠"></a>
+          <figcaption class="caption"><h3>소셜 콘텐츠</h3><p>1080 × 1350 px · 피드에 맞춘 세로형 브랜드 이미지</p><div class="actions"><a class="action" href="social.png" target="_blank" rel="noopener">이미지 열기 ↗</a><a class="action dark" href="social.png" download="naroo-studio-social.png">PNG 다운로드 ↓</a></div></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section board" id="brandboard" aria-labelledby="brandboard-title">
+      <div class="section-heading"><h2 id="brandboard-title">브랜드의 기준을 한 장에</h2><p>색상 · 서체 · 사진 · 상품 정보</p></div>
+      <a class="image-link" href="brand-board.png" target="_blank" rel="noopener" aria-label="브랜드보드 PNG 원본 새 창에서 보기"><img src="brand-board.png" width="1440" height="1000" loading="lazy" alt="NAROO STUDIO의 아이보리, 차콜, 적갈색 색상과 서체 및 상품 정보를 정리한 브랜드보드"></a>
+      <div class="caption"><div><h3>NAROO STUDIO 브랜드보드</h3><p>1440 × 1000 px · 결과물에 함께 적용한 디자인 기준</p></div><div class="actions"><a class="action" href="brand-board.png" target="_blank" rel="noopener">이미지 열기 ↗</a><a class="action dark" href="brand-board.png" download="naroo-studio-brand-board.png">PNG 다운로드 ↓</a></div></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p><strong>가상 브랜드·상품·가격을 사용한 자체 제작 시연입니다.</strong> 실제 주문·결제·광고 집행은 이루어지지 않습니다.</p>
+      <p>제품 사진은 사전 준비한 AI 생성 입력 자료이며, 이 갤러리는 이를 활용해 제작한 실제 PNG 파일을 보여줍니다.</p>
+      <nav class="footer-links" aria-label="다른 시연 결과"><a href="../store/index.html">자사몰 시연 보기 ↗</a><a href="../ads/preview.html">광고 준비 결과 보기 ↗</a><a href="#top">맨 위로 ↑</a></nav>
+    </div>
+  </footer>
+</body>
+</html>

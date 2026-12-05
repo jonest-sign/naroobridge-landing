@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>NAROO STUDIO — 피드 콘텐츠 1080×1350</title>
+<style>
+  :root{
+    --c-bg:#F4F1EA; --c-ink:#242823; --c-charcoal:#3C4139; --c-accent:#9E4D38;
+    --c-sand:#EAE4D7; --c-line:#D8D1C2; --c-muted:#6E7168;
+    --f-display:'Noto Serif KR',Georgia,'Batang',serif;
+    --f-body:'Noto Sans KR','Malgun Gothic',sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--c-bg);}
+  body{font-family:var(--f-body);color:var(--c-ink);-webkit-font-smoothing:antialiased;}
+
+  .post{width:1080px;height:1350px;background:var(--c-bg);overflow:hidden;
+        padding:70px 72px 64px;display:flex;flex-direction:column;}
+
+  .top{display:flex;align-items:baseline;justify-content:space-between;
+       padding-bottom:22px;border-bottom:1px solid var(--c-line);}
+  .logo{font-family:var(--f-display);font-weight:400;font-size:25px;letter-spacing:.34em;}
+  .label{font-size:17px;letter-spacing:.16em;text-transform:uppercase;color:var(--c-muted);}
+
+  .shot{margin-top:46px;height:690px;overflow:hidden;background:var(--c-sand);}
+  .shot img{width:100%;height:100%;object-fit:cover;object-position:center 48%;display:block;}
+
+  .copy{margin-top:54px;}
+  h2{font-family:var(--f-display);font-weight:200;font-size:76px;line-height:1.28;letter-spacing:-.035em;}
+  h2 em{font-style:normal;font-weight:400;}
+  .rule{width:56px;height:1px;background:var(--c-accent);margin:34px 0 26px;}
+  .meta{display:flex;align-items:baseline;gap:20px;}
+  .meta .nm{font-size:25px;font-weight:300;letter-spacing:.01em;}
+  .meta .dot{color:var(--c-line);font-size:22px;}
+  .meta .pr{font-family:var(--f-display);font-weight:400;font-size:27px;color:var(--c-accent);}
+
+  .foot{margin-top:auto;display:flex;align-items:baseline;justify-content:space-between;}
+  .foot .spec{font-size:20px;font-weight:300;color:var(--c-muted);letter-spacing:.01em;}
+  .foot .demo{font-size:18px;font-weight:300;color:var(--c-muted);letter-spacing:.01em;}
+</style>
+</head>
+<body>
+<div class="post">
+  <div class="top">
+    <div class="logo">NAROO STUDIO</div>
+    <div class="label">NS-TOTE-01</div>
+  </div>
+
+  <div class="shot">
+    <img src="../assets/tote-hero.png" alt="내추럴 아이보리 캔버스 토트백이 석재 단 위에 놓인 모습">
+  </div>
+
+  <div class="copy">
+    <h2>덜어낸 디자인,<br><em>넉넉한 하루.</em></h2>
+    <div class="rule"></div>
+    <div class="meta">
+      <span class="nm">에브리데이 캔버스 토트</span>
+      <span class="dot">·</span>
+      <span class="pr">39,000원</span>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div class="spec">면 100% 캔버스 · 36 × 30 × 12 cm</div>
+    <div class="demo">시연용 가상 상품</div>
+  </div>
+</div>
+</body>
+</html>

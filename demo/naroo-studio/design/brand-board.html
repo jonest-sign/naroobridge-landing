@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>NAROO STUDIO — 브랜드보드</title>
+<style>
+  :root{
+    --c-bg:#F4F1EA; --c-ink:#242823; --c-charcoal:#3C4139; --c-accent:#9E4D38;
+    --c-paper:#FAF8F3; --c-sand:#EAE4D7; --c-line:#D8D1C2; --c-muted:#6E7168;
+    --f-display:'Noto Serif KR',Georgia,'Batang',serif;
+    --f-body:'Noto Sans KR','Malgun Gothic',sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--c-bg);}
+  body{font-family:var(--f-body);color:var(--c-ink);-webkit-font-smoothing:antialiased;}
+
+  .board{width:1440px;height:1000px;background:var(--c-bg);overflow:hidden;position:relative;display:flex;flex-direction:column;}
+
+  .label{font-family:var(--f-body);font-weight:400;font-size:13px;letter-spacing:.18em;
+         text-transform:uppercase;color:var(--c-muted);}
+  .logo{font-family:var(--f-display);font-weight:400;letter-spacing:.34em;color:var(--c-ink);}
+
+  /* ---------- upper ---------- */
+  .upper{height:586px;display:flex;border-bottom:1px solid var(--c-line);}
+  .upper-text{width:600px;padding:62px 60px 0 80px;display:flex;flex-direction:column;}
+  .brandline{display:flex;align-items:baseline;justify-content:space-between;}
+  .brandline .logo{font-size:21px;}
+  .kicker{margin-top:52px;}
+  h1{font-family:var(--f-display);font-weight:200;font-size:70px;line-height:1.3;
+     letter-spacing:-.025em;color:var(--c-ink);margin-top:26px;}
+  h1 em{font-style:normal;font-weight:400;}
+  .rule{width:48px;height:1px;background:var(--c-accent);margin:40px 0 30px;}
+  .lede{font-weight:300;font-size:17px;line-height:2.05;color:var(--c-muted);letter-spacing:.01em;max-width:420px;}
+  .upper-photo{flex:1;overflow:hidden;background:var(--c-sand);}
+  .upper-photo img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;}
+
+  /* ---------- lower ---------- */
+  .lower{height:413px;display:flex;}
+  .sys{width:600px;padding:44px 60px 56px 80px;display:flex;flex-direction:column;}
+
+  .swatches{display:flex;gap:18px;margin-top:18px;}
+  .sw{width:92px;}
+  .sw .chip{height:68px;border:1px solid rgba(36,40,35,.10);}
+  .sw .hex{margin-top:12px;font-size:12px;letter-spacing:.09em;color:var(--c-ink);font-weight:400;}
+  .sw .nm{margin-top:4px;font-size:11.5px;color:var(--c-muted);letter-spacing:.04em;}
+
+  .type{margin-top:14px;border-top:1px solid var(--c-line);padding-top:20px;}
+  .specimen{margin-top:14px;display:flex;flex-direction:column;gap:7px;}
+  .sp{display:flex;align-items:baseline;gap:20px;}
+  .sp .tag{font-size:11px;letter-spacing:.14em;color:var(--c-muted);width:92px;flex:none;text-transform:uppercase;}
+  .sp-a{font-family:var(--f-display);font-weight:200;font-size:30px;letter-spacing:-.02em;line-height:1.1;}
+  .sp-b{font-family:var(--f-display);font-weight:400;font-size:19px;letter-spacing:.3em;line-height:1.1;}
+  .sp-c{font-family:var(--f-body);font-weight:300;font-size:15px;line-height:1.1;color:var(--c-muted);}
+
+  .facts{width:400px;padding:48px 44px 0 44px;border-left:1px solid var(--c-line);border-right:1px solid var(--c-line);}
+  dl{margin-top:24px;}
+  .row{display:flex;padding:13px 0;border-bottom:1px solid rgba(216,209,194,.65);}
+  .row:last-child{border-bottom:0;}
+  dt{width:76px;flex:none;font-size:13px;font-weight:400;color:var(--c-muted);letter-spacing:.02em;}
+  dd{font-size:14.5px;font-weight:400;color:var(--c-ink);letter-spacing:.01em;line-height:1.5;}
+  .price{font-family:var(--f-display);font-weight:400;font-size:26px;color:var(--c-accent);letter-spacing:.01em;}
+
+  .lower-photo{flex:1;overflow:hidden;background:var(--c-sand);}
+  .lower-photo img{width:100%;height:100%;object-fit:cover;object-position:center 42%;display:block;}
+
+  .foot{position:absolute;left:80px;bottom:24px;font-size:11.5px;color:var(--c-muted);letter-spacing:.02em;}
+</style>
+</head>
+<body>
+<div class="board">
+
+  <section class="upper">
+    <div class="upper-text">
+      <div class="brandline">
+        <div class="logo">NAROO STUDIO</div>
+        <div class="label">NS-TOTE-01</div>
+      </div>
+
+      <div class="kicker label">Brand Board — 2026</div>
+      <h1>덜어낸 디자인,<br><em>넉넉한 하루.</em></h1>
+      <div class="rule"></div>
+      <p class="lede">
+        매일 드는 물건에서 장식을 덜어냅니다.<br>
+        남는 것은 넉넉한 사각 실루엣과 차콜 컬러의 두 손잡이,<br>
+        그리고 하루치 소지품을 담는 넓은 품입니다.
+      </p>
+    </div>
+    <div class="upper-photo">
+      <img src="../assets/tote-hero.png" alt="내추럴 아이보리 캔버스 토트백이 석재 단 위에 놓인 모습">
+    </div>
+  </section>
+
+  <section class="lower">
+    <div class="sys">
+      <div class="label">Color</div>
+      <div class="swatches">
+        <div class="sw"><div class="chip" style="background:#F4F1EA"></div><div class="hex">#F4F1EA</div><div class="nm">배경</div></div>
+        <div class="sw"><div class="chip" style="background:#242823"></div><div class="hex">#242823</div><div class="nm">텍스트</div></div>
+        <div class="sw"><div class="chip" style="background:#3C4139"></div><div class="hex">#3C4139</div><div class="nm">차콜</div></div>
+        <div class="sw"><div class="chip" style="background:#9E4D38"></div><div class="hex">#9E4D38</div><div class="nm">강조</div></div>
+        <div class="sw"><div class="chip" style="background:#EAE4D7"></div><div class="hex">#EAE4D7</div><div class="nm">샌드</div></div>
+      </div>
+
+      <div class="type">
+        <div class="label">Typography</div>
+        <div class="specimen">
+          <div class="sp"><span class="tag">Display</span><span class="sp-a">넉넉한 하루</span></div>
+          <div class="sp"><span class="tag">Logotype</span><span class="sp-b">NAROO STUDIO</span></div>
+          <div class="sp"><span class="tag">Body</span><span class="sp-c">면 100% 캔버스 · 36 × 30 × 12 cm</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="facts">
+      <div class="label">Product</div>
+      <dl>
+        <div class="row"><dt>제품</dt><dd>에브리데이 캔버스 토트<br><span style="color:var(--c-muted);font-size:13px">Everyday Canvas Tote</span></dd></div>
+        <div class="row"><dt>소재</dt><dd>면 100% 캔버스</dd></div>
+        <div class="row"><dt>크기</dt><dd>36 × 30 × 12 cm</dd></div>
+        <div class="row"><dt>컬러</dt><dd>내추럴 아이보리 / 차콜 핸들</dd></div>
+        <div class="row"><dt>가격</dt><dd class="price">39,000원</dd></div>
+      </dl>
+    </div>
+
+    <div class="lower-photo">
+      <img src="../assets/tote-detail.png" alt="캔버스 조직과 손잡이 박음질이 보이는 가방 클로즈업">
+    </div>
+  </section>
+
+  <div class="foot">시연용 가상 상품과 가격입니다. 실제 주문·결제가 이루어지지 않습니다.</div>
+</div>
+</body>
+</html>

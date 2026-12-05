@@ -1,0 +1,110 @@
+{
+  "$meta": {
+    "name": "NAROO STUDIO Brand Tokens",
+    "version": "1.0.0",
+    "owner": "brand",
+    "created": "2026-12-05",
+    "demo": true,
+    "scope": "deliverables/design, deliverables/store, deliverables/ads 가 공유하는 단일 스타일 기준",
+    "notice": "시연용 가상 브랜드입니다. 실제 주문·결제가 이루어지지 않습니다.",
+    "font_policy": "시스템 설치 폰트만 사용한다. 웹폰트·CDN·외부 URL 0건."
+  },
+
+  "color": {
+    "bg":        { "value": "#F4F1EA", "css": "--c-bg",       "use": "모든 화면의 기본 배경" },
+    "ink":       { "value": "#242823", "css": "--c-ink",      "use": "제목·본문 기본 텍스트" },
+    "charcoal":  { "value": "#3C4139", "css": "--c-charcoal", "use": "핸들 컬러와 호응하는 보조 면·강한 라벨" },
+    "accent":    { "value": "#9E4D38", "css": "--c-accent",   "use": "흙빛 적갈색. 가는 규칙선·가격·CTA 테두리에만 소량" },
+    "paper":     { "value": "#FAF8F3", "css": "--c-paper",    "use": "배경에서 한 단계 밝힌 구획" },
+    "sand":      { "value": "#EAE4D7", "css": "--c-sand",     "use": "사진 자리 비움·아주 옅은 구획" },
+    "line":      { "value": "#D8D1C2", "css": "--c-line",     "use": "1px 헤어라인 구분선" },
+    "muted":     { "value": "#6E7168", "css": "--c-muted",    "use": "보조 설명·라벨 텍스트" },
+    "accent_ratio_max": "전체 화면 면적의 5% 이내"
+  },
+
+  "typography": {
+    "families": {
+      "display": { "stack": "'Noto Serif KR', Georgia, 'Batang', serif", "use": "큰 한글 제목·슬로건" },
+      "logo":    { "stack": "'Noto Serif KR', Georgia, serif", "use": "세리프 영문 로고 NAROO STUDIO" },
+      "body":    { "stack": "'Noto Sans KR', 'Malgun Gothic', sans-serif", "use": "간결한 한글 본문" }
+    },
+    "weights": { "display": 200, "display_strong": 400, "body_light": 300, "body": 400, "label": 400 },
+    "tracking": {
+      "logo": "0.34em",
+      "label": "0.18em",
+      "display": "-0.02em",
+      "body": "0.01em"
+    },
+    "line_height": { "display": 1.3, "body": 2.0, "label": 1.0 },
+    "scale_px": {
+      "display_xl": 80,
+      "display_l": 64,
+      "display_m": 48,
+      "display_s": 34,
+      "body_l": 26,
+      "body_m": 19,
+      "body_s": 16,
+      "label": 14
+    },
+    "min_size_px": { "canvas_1080": 18, "canvas_1440": 11 },
+    "rule": "1080px 폭(social·detail·광고 규격) 안에서는 18px 미만 글자를 쓰지 않는다.",
+    "rule_1440": "1440px 폭(brand-board·banner)에서 11~13px는 캡션 전용이다 — 색상값, 사양 라벨, 시연 고지문에만 쓰고 읽을 본문에는 쓰지 않는다."
+  },
+
+  "spacing": {
+    "unit_px": 8,
+    "steps_px": [8, 16, 24, 32, 48, 64, 88, 120, 160],
+    "page_margin_px": { "canvas_1080": 72, "canvas_1440": 88 },
+    "section_gap_px": 96,
+    "principle": "여백을 넓게. 요소 사이 간격이 요소 크기보다 작아지지 않게 한다."
+  },
+
+  "radius_px": { "none": 0, "sm": 2, "pill": 999, "default_image": 0 },
+
+  "border": { "hairline": "1px solid #D8D1C2", "accent_rule": "1px solid #9E4D38", "rule_width_px": 48 },
+
+  "image": {
+    "source": "제공된 입력 사진 2장만 사용한다. 새로 생성하지 않는다.",
+    "files": { "hero": "assets/tote-hero.png", "detail": "assets/tote-detail.png" },
+    "natural_px": { "hero": [1672, 941], "detail": [1122, 1402] },
+    "treatment": "object-fit: cover, object-position: center. 필터·보정 없음.",
+    "min_area_share": "주요 화면에서 사진이 차지하는 면적 40% 이상. 제품이 주인공."
+  },
+
+  "canvas_px": {
+    "brand_board": [1440, 1000],
+    "banner": [1440, 600],
+    "social": [1080, 1350],
+    "detail": [1080, 4652],
+    "ad_square": [1080, 1080],
+    "ad_feed": [1080, 1350],
+    "ad_story": [1080, 1920]
+  },
+
+  "layout_rules": [
+    "카드 대시보드처럼 보이면 실패. 그림자 박스를 반복하지 않는다.",
+    "구획은 면과 헤어라인으로 나눈다.",
+    "한 화면에 큰 타이포 1개, 사진 1~2장, 짧은 본문.",
+    "스토리 규격은 상단 240px·하단 300px를 UI 안전공간으로 비운다."
+  ],
+
+  "voice": {
+    "slogan": "덜어낸 디자인, 넉넉한 하루.",
+    "tone": "짧고 정확하게. 차분한 고급 생활용품 브랜드.",
+    "forbidden": ["후기", "별점", "수상", "고객수", "판매량", "매출", "할인 전 가격", "효능", "인증", "친환경", "원산지", "재고"]
+  },
+
+  "product_facts": {
+    "brand": "NAROO STUDIO",
+    "name": "에브리데이 캔버스 토트",
+    "english_name": "Everyday Canvas Tote",
+    "product_id": "NS-TOTE-01",
+    "price_display": "39,000원",
+    "price_krw": 39000,
+    "color": "내추럴 아이보리 / 차콜 핸들",
+    "material": "면 100% 캔버스",
+    "size_display": "36 × 30 × 12 cm",
+    "features": ["넉넉한 사각 실루엣", "차콜 컬러의 두 손잡이", "매일의 소지품을 담는 토트"],
+    "source": "input/product.json 과 문자열 그대로 일치"
+  }
+}
