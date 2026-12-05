@@ -1,0 +1,51 @@
+.nb-demo-section{background:#eeefea;border-bottom:1px solid var(--v-line)}
+.nb-demo-section .v-section-head{margin-bottom:34px}
+.nb-demo-section .v-eyebrow,.nb-demo-architecture .v-eyebrow{font-size:12px}
+.nb-demo-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-bottom:1px solid #b9c5c2;margin-bottom:32px}
+.nb-demo-tabs button{display:flex;align-items:center;gap:18px;text-align:left;padding:22px 20px;background:transparent;border:0;border-bottom:4px solid transparent;color:#637078;font-size:21px;font-weight:650;min-width:0}
+.nb-demo-tabs button>span{color:#982b49;font-size:13px;font-weight:500}
+.nb-demo-tabs button[aria-selected=true]{background:#fff;border-bottom-color:#982b49;color:#172932}
+.nb-demo-tabs button:hover{background:#ffffffa6}
+.nb-demo-tabs button:focus-visible,.nb-demo-diagram-tabs button:focus-visible{outline-offset:-5px}
+.nb-demo-layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(280px,1fr);gap:36px;align-items:start}
+.nb-demo-media{min-width:0}
+.nb-demo-meta{display:flex;align-items:center;justify-content:space-between;gap:15px;font-size:14px;color:#596c6f;margin-bottom:13px}
+.nb-demo-meta>span:first-child{font-weight:700;color:#982b49}
+.nb-demo-media h3{font-size:clamp(25px,2.5vw,34px);line-height:1.35;margin:0 0 23px;letter-spacing:-.045em}
+.nb-demo-video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#172428;border:1px solid #c8cfcd}
+.nb-demo-caption{font-size:14px;line-height:1.7;color:#657575;margin-top:13px}
+.nb-demo-actions{display:flex;gap:24px;flex-wrap:wrap;margin-top:12px}
+.nb-demo-actions a{font-size:16px;font-weight:600;padding-block:9px;border-bottom:1px solid #a3afac;min-height:44px}
+.nb-demo-actions a:first-child{color:#982b49}
+.nb-demo-error{background:#fff2e8;color:#705032;font-size:16px;padding:15px 18px;margin-top:15px}
+.nb-demo-error[hidden]{display:none}
+.nb-demo-result{border-left:3px solid #982b49;background:#fff;padding:18px 20px;margin-top:24px;font-size:18px;font-weight:600;line-height:1.65}
+.nb-demo-facts{padding:0;min-width:0}
+.nb-demo-facts>div{border-bottom:1px solid #c7d0cd;padding:20px 0}
+.nb-demo-facts>div:first-child{padding-top:0}
+.nb-demo-label{display:block;font-size:14px;font-weight:700;color:#982b49;margin-bottom:9px}
+.nb-demo-facts h4{font-size:23px;line-height:1.5;font-weight:600;letter-spacing:-.025em}
+.nb-demo-facts p{font-size:18px;line-height:1.8;color:#53676b}
+.nb-demo-footnote{margin-top:30px;display:flex;align-items:flex-start;gap:25px;padding-top:22px;border-top:1px solid #c7d0cd}
+.nb-demo-footnote strong{font-size:18px;flex:0 0 210px;line-height:1.6}
+.nb-demo-footnote p{font-size:15px;color:#637478;line-height:1.8;max-width:850px}
+.nb-demo-architecture{background:#faf9f5;border-bottom:1px solid #e1e4df}
+.nb-demo-diagram-tabs{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:25px}
+.nb-demo-diagram-tabs button{background:transparent;color:#172932;border:1px solid #b3bfba;padding:13px 22px;font-size:18px;min-height:50px}
+.nb-demo-diagram-tabs button[aria-pressed=true]{background:#172932;color:#fff;border-color:#172932}
+.nb-demo-diagram-toolbar{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:14px}
+.nb-demo-diagram-toolbar p{font-size:17px;color:#5d7276}
+.nb-demo-diagram-toolbar a{font-size:16px;font-weight:600;border-bottom:1px solid #93a39e;white-space:nowrap;padding-block:9px;min-height:44px}
+.nb-demo-figure{margin:0;border:1px solid #d4dcd6;background:#fff}
+.nb-demo-figure>a{display:block}
+.nb-demo-figure img{display:block;width:100%;height:auto}
+.nb-demo-figure figcaption{padding:17px 22px;border-top:1px solid #d4dcd6;font-size:14px;line-height:1.8;color:#667873}
+.nb-demo-diagram-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:28px}
+.nb-demo-diagram-summary article{padding-top:18px;border-top:2px solid #aebdb4;min-width:0}
+.nb-demo-diagram-summary h3{font-size:22px;margin-bottom:12px}
+.nb-demo-diagram-summary p{font-size:18px;line-height:1.8;color:#5b7073}
+.nb-demo-diagram-downloads{display:flex;gap:24px;flex-wrap:wrap;margin-top:25px}
+.nb-demo-diagram-downloads a{font-size:16px;padding-block:10px;border-bottom:1px solid #b3bfba;min-height:44px}
+@media(max-width:1100px){.nb-demo-layout{grid-template-columns:minmax(0,1.7fr) minmax(250px,1fr);gap:28px}.nb-demo-tabs button{font-size:20px;padding:20px 14px;gap:12px}.nb-demo-facts h4{font-size:22px}.nb-demo-facts p{font-size:17px}}
+@media(max-width:850px){.nb-demo-layout{grid-template-columns:1fr}.nb-demo-facts{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}.nb-demo-facts>div:first-child{padding-top:20px}.nb-demo-facts p{font-size:18px}.nb-demo-footnote{display:block}.nb-demo-footnote p{margin-top:12px}.nb-demo-diagram-summary{gap:20px}.nb-demo-diagram-summary h3{font-size:21px}.nb-demo-diagram-summary p{font-size:17px}}
+@media(max-width:580px){.nb-demo-tabs{grid-template-columns:1fr;margin-bottom:25px}.nb-demo-tabs button{font-size:19px;padding:15px 16px;min-height:58px;border-bottom:1px solid #ccd5d1;border-left:4px solid transparent}.nb-demo-tabs button[aria-selected=true]{border-left-color:#982b49;border-bottom-color:#ccd5d1}.nb-demo-tabs button>span{font-size:12px}.nb-demo-meta{font-size:13px;gap:8px}.nb-demo-media h3{font-size:27px;margin-bottom:20px}.nb-demo-caption{font-size:13px}.nb-demo-actions{gap:17px}.nb-demo-actions a{font-size:15px}.nb-demo-result{font-size:17px;padding:16px 18px}.nb-demo-facts{display:block}.nb-demo-facts h4{font-size:22px}.nb-demo-facts p{font-size:18px}.nb-demo-label{font-size:14px}.nb-demo-diagram-tabs{display:grid;grid-template-columns:1fr;gap:10px}.nb-demo-diagram-tabs button{text-align:left;font-size:18px;padding:13px 18px}.nb-demo-diagram-toolbar{align-items:flex-start;flex-direction:column;gap:4px}.nb-demo-diagram-toolbar p{font-size:16px}.nb-demo-diagram-toolbar a{font-size:17px}.nb-demo-figure figcaption{padding:16px;font-size:13px}.nb-demo-diagram-summary{grid-template-columns:1fr;gap:20px}.nb-demo-diagram-summary h3{font-size:23px;margin-bottom:8px}.nb-demo-diagram-summary p{font-size:18px}.nb-demo-diagram-downloads{gap:15px}.nb-demo-diagram-downloads a{font-size:15px}.nb-demo-footnote strong{font-size:19px}.nb-demo-footnote p{font-size:15px}}
