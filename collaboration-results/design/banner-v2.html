@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>NAROO STUDIO — 시즌 배너 1440×600 (v2)</title>
+<!--
+  v2 — 2026-12-05 대표 피드백 반영
+  1) 슬로건 교체: "덜어낸 디자인, 넉넉한 하루." → "오늘의 물건, 하나의 가방."
+  2) CTA: 테두리형 → 적갈색(#9E4D38) 채움 + 흰 글자
+  그 외(가격·제품 사실·브랜드 컬러·사진·여백·1440×600 규격·고지문)는 v1과 동일.
+  원본은 banner.html / banner.png 로 그대로 보존.
+-->
+<style>
+  :root{
+    --c-bg:#F4F1EA; --c-ink:#242823; --c-charcoal:#3C4139; --c-accent:#9E4D38;
+    --c-sand:#EAE4D7; --c-line:#D8D1C2; --c-muted:#6E7168;
+    --f-display:'Noto Serif KR',Georgia,'Batang',serif;
+    --f-body:'Noto Sans KR','Malgun Gothic',sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--c-bg);}
+  body{font-family:var(--f-body);color:var(--c-ink);-webkit-font-smoothing:antialiased;}
+
+  .banner{width:1440px;height:600px;background:var(--c-bg);overflow:hidden;display:flex;position:relative;}
+
+  .pane{width:632px;flex:none;padding:62px 64px 78px 84px;display:flex;flex-direction:column;justify-content:space-between;}
+
+  .top{display:flex;align-items:baseline;justify-content:space-between;}
+  .logo{font-family:var(--f-display);font-weight:400;font-size:19px;letter-spacing:.34em;}
+  .label{font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--c-muted);}
+
+  .mid{margin-top:-6px;}
+  .eyebrow{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--c-accent);}
+  h2{font-family:var(--f-display);font-weight:200;font-size:58px;line-height:1.28;
+     letter-spacing:-.03em;margin-top:18px;}
+  h2 em{font-style:normal;font-weight:400;}
+  .sub{margin-top:22px;font-weight:300;font-size:16px;line-height:1.9;color:var(--c-muted);}
+
+  .bot{display:flex;align-items:center;gap:26px;}
+  /* v2 — 채움형 CTA. 흰 글자 대비 5.8:1 (WCAG AA 충족) */
+  .cta{display:inline-flex;align-items:center;gap:14px;padding:17px 34px;
+       background:var(--c-accent);border:1px solid var(--c-accent);color:#FFFFFF;
+       font-size:16px;font-weight:400;letter-spacing:.06em;}
+  .cta .arw{font-family:var(--f-body);font-size:16px;line-height:1;}
+  .price{font-family:var(--f-display);font-weight:400;font-size:19px;letter-spacing:.02em;color:var(--c-ink);}
+  .price span{font-family:var(--f-body);font-size:13px;font-weight:300;color:var(--c-muted);margin-right:10px;letter-spacing:.04em;}
+
+  .shot{flex:1;overflow:hidden;background:var(--c-sand);}
+  .shot img{width:100%;height:100%;object-fit:cover;object-position:center 46%;display:block;}
+
+  .demo{position:absolute;left:84px;bottom:22px;font-size:11px;color:var(--c-muted);letter-spacing:.02em;}
+</style>
+</head>
+<body>
+<div class="banner">
+  <div class="pane">
+    <div class="top">
+      <div class="logo">NAROO STUDIO</div>
+      <div class="label">NS-TOTE-01</div>
+    </div>
+
+    <div class="mid">
+      <div class="eyebrow">Everyday Canvas Tote</div>
+      <h2>오늘의 물건,<br><em>하나의 가방.</em></h2>
+      <p class="sub">면 100% 캔버스 · 36 × 30 × 12 cm</p>
+    </div>
+
+    <div class="bot">
+      <span class="cta">제품 보기 <span class="arw">→</span></span>
+      <span class="price"><span>가격</span>39,000원</span>
+    </div>
+  </div>
+
+  <div class="shot">
+    <img src="../assets/tote-hero.png" alt="내추럴 아이보리 캔버스 토트백이 석재 단 위에 놓인 모습">
+  </div>
+
+  <div class="demo">시연용 가상 상품과 가격입니다. 실제 주문·결제가 이루어지지 않습니다.</div>
+</div>
+</body>
+</html>

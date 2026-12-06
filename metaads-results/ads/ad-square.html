@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>NAROO STUDIO — 정사각 1080x1080</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1080px;height:1080px;overflow:hidden}
+  body{
+    background:#F4F1EA;
+    color:#242823;
+    font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",sans-serif;
+    -webkit-font-smoothing:antialiased;
+    display:flex;flex-direction:column;
+  }
+  .wordmark{
+    flex:0 0 100px;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:0 76px;
+  }
+  .wordmark .logo{
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:27px;letter-spacing:.30em;color:#242823;
+  }
+  .wordmark .eyebrow{
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:15px;letter-spacing:.24em;color:#9E4D38;
+  }
+  figure{flex:1 1 auto;min-height:0;overflow:hidden;position:relative}
+  figure img{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block}
+  .copy{
+    flex:0 0 410px;
+    padding:46px 76px 56px;
+    display:flex;flex-direction:column;
+  }
+  h1{
+    font-size:68px;line-height:1.26;font-weight:700;letter-spacing:-.025em;
+  }
+  .foot{
+    margin-top:auto;padding-top:44px;
+    display:flex;align-items:flex-end;justify-content:space-between;
+  }
+  .name{font-size:27px;color:#3C4139;letter-spacing:-.01em}
+  .price{font-size:46px;font-weight:700;margin-top:12px;letter-spacing:-.02em}
+  .cta{
+    background:#3C4139;color:#F4F1EA;
+    font-size:28px;font-weight:700;letter-spacing:.02em;
+    padding:24px 46px;border-radius:999px;white-space:nowrap;
+  }
+</style>
+</head>
+<body>
+  <header class="wordmark">
+    <div class="logo">NAROO STUDIO</div>
+    <div class="eyebrow">EVERYDAY CANVAS TOTE</div>
+  </header>
+
+  <figure>
+    <img src="../assets/tote-hero.png" alt="내추럴 아이보리 캔버스 토트백이 햇빛이 드는 공간의 석재 단 위에 놓여 있다">
+  </figure>
+
+  <section class="copy">
+    <h1>덜어낸 디자인,<br>넉넉한 하루.</h1>
+    <div class="foot">
+      <div>
+        <div class="name">에브리데이 캔버스 토트 · 면 100% 캔버스</div>
+        <div class="price">39,000원</div>
+      </div>
+      <div class="cta">제품 보기</div>
+    </div>
+  </section>
+</body>
+</html>

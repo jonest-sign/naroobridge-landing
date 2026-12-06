@@ -1,0 +1,8 @@
+(()=>{
+ const tabs=[...document.querySelectorAll('[data-collaboration-step]')];
+ const select=(tab,focus=false)=>{tabs.forEach(t=>{const active=t===tab;t.setAttribute('aria-selected',String(active));t.tabIndex=active?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!active});if(focus)tab.focus()};
+ tabs.forEach((tab,index)=>{tab.addEventListener('click',()=>select(tab));tab.addEventListener('keydown',event=>{let next;if(['ArrowRight','ArrowDown'].includes(event.key))next=(index+1)%tabs.length;else if(['ArrowLeft','ArrowUp'].includes(event.key))next=(index-1+tabs.length)%tabs.length;else if(event.key==='Home')next=0;else if(event.key==='End')next=tabs.length-1;else return;event.preventDefault();select(tabs[next],true)})});
+ const film=document.querySelector('#collaboration-film'),video=document.querySelector('#collaboration-video'),status=document.querySelector('#collaboration-video-status');let request=0;
+ film.addEventListener('toggle',()=>{if(film.open&&video.preload==='none'){video.preload='metadata';video.load()}if(!film.open){request++;video.pause()}});
+ document.querySelectorAll('[data-collaboration-time]').forEach(button=>button.addEventListener('click',()=>{const id=++request;const go=async()=>{if(id!==request)return;video.currentTime=Number(button.dataset.collaborationTime);try{await video.play();if(id===request)status.textContent=''}catch(error){if(id===request&&error.name!=='AbortError'&&video.paused)status.textContent='선택한 장면으로 이동했습니다. 영상의 재생 버튼을 눌러 주세요.'}};if(video.readyState>=1)go();else{video.addEventListener('loadedmetadata',go,{once:true});video.load()}}));
+})();

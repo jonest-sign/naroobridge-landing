@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>NAROO STUDIO — 에브리데이 캔버스 토트 상세</title>
+<style>
+  :root{
+    --c-bg:#F4F1EA; --c-ink:#242823; --c-charcoal:#3C4139; --c-accent:#9E4D38;
+    --c-paper:#FAF8F3; --c-sand:#EAE4D7; --c-line:#D8D1C2; --c-muted:#6E7168;
+    --f-display:'Noto Serif KR',Georgia,'Batang',serif;
+    --f-body:'Noto Sans KR','Malgun Gothic',sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--c-bg);}
+  body{font-family:var(--f-body);color:var(--c-ink);-webkit-font-smoothing:antialiased;}
+
+  /* 고정 폭 1080 / 고정 총높이 — PNG 렌더가 결정적으로 나오도록 */
+  .page{width:1080px;height:4652px;background:var(--c-bg);overflow:hidden;position:relative;}
+
+  .label{font-size:18px;letter-spacing:.18em;text-transform:uppercase;color:var(--c-muted);}
+  .logo{font-family:var(--f-display);font-weight:400;letter-spacing:.34em;}
+  section{width:100%;}
+  .pad{padding-left:76px;padding-right:76px;}
+
+  /* 1 — 헤더 132 */
+  .s-head{height:132px;display:flex;align-items:center;justify-content:space-between;
+          border-bottom:1px solid var(--c-line);}
+  .s-head .logo{font-size:26px;}
+
+  /* 2 — 히어로 1000 */
+  .s-hero{height:1000px;overflow:hidden;background:var(--c-sand);}
+  .s-hero img{width:100%;height:100%;object-fit:cover;object-position:center 46%;display:block;}
+
+  /* 3 — 타이틀 440 */
+  .s-title{height:440px;display:flex;flex-direction:column;justify-content:center;}
+  .s-title .en{font-size:19px;letter-spacing:.18em;text-transform:uppercase;color:var(--c-accent);}
+  .s-title h1{font-family:var(--f-display);font-weight:200;font-size:82px;letter-spacing:-.035em;
+              line-height:1.22;margin-top:22px;}
+  .s-title .buy{margin-top:40px;display:flex;align-items:baseline;gap:24px;}
+  .s-title .pr{font-family:var(--f-display);font-weight:400;font-size:40px;color:var(--c-accent);}
+  .s-title .sku{font-size:19px;color:var(--c-muted);letter-spacing:.06em;}
+
+  /* 4 — 선언 380 */
+  .s-say{height:380px;background:var(--c-charcoal);color:#EFEBE1;
+         display:flex;flex-direction:column;justify-content:center;}
+  .s-say .q{font-family:var(--f-display);font-weight:200;font-size:56px;line-height:1.46;letter-spacing:-.025em;}
+  .s-say .q em{font-style:normal;font-weight:400;color:#fff;}
+  .s-say .by{margin-top:34px;font-size:18px;letter-spacing:.18em;text-transform:uppercase;color:rgba(239,235,225,.6);}
+
+  /* 5 — 디테일 사진 1240 */
+  .s-shot{height:1240px;overflow:hidden;background:var(--c-sand);}
+  .s-shot img{width:100%;height:100%;object-fit:cover;object-position:center 44%;display:block;}
+
+  /* 6 — 특징 600 */
+  .s-feat{height:600px;display:flex;flex-direction:column;justify-content:center;}
+  .s-feat .label{margin-bottom:12px;}
+  .feat{display:flex;align-items:flex-start;gap:36px;padding:38px 0;border-bottom:1px solid var(--c-line);}
+  .feat:last-of-type{border-bottom:0;}
+  .feat .no{font-family:var(--f-display);font-weight:400;font-size:22px;color:var(--c-accent);
+            letter-spacing:.08em;width:52px;flex:none;padding-top:10px;}
+  .feat .tx{font-family:var(--f-display);font-weight:200;font-size:42px;letter-spacing:-.025em;line-height:1.35;}
+
+  /* 7 — 스펙 500 */
+  .s-spec{height:500px;background:var(--c-paper);display:flex;flex-direction:column;justify-content:center;
+          border-top:1px solid var(--c-line);border-bottom:1px solid var(--c-line);}
+  .s-spec .label{margin-bottom:26px;}
+  .srow{display:flex;padding:22px 0;border-bottom:1px solid rgba(216,209,194,.7);}
+  .srow:last-child{border-bottom:0;}
+  .srow dt{width:220px;flex:none;font-size:21px;font-weight:300;color:var(--c-muted);letter-spacing:.02em;}
+  .srow dd{font-size:23px;font-weight:400;letter-spacing:.01em;}
+
+  /* 8 — 마무리 360 */
+  .s-end{height:360px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;}
+  .s-end .cl{font-family:var(--f-display);font-weight:200;font-size:46px;letter-spacing:-.03em;}
+  .s-end .rule{width:56px;height:1px;background:var(--c-accent);margin:34px 0 30px;}
+  .s-end .logo{font-size:22px;}
+  .s-end .demo{margin-top:26px;font-size:18px;color:var(--c-muted);line-height:1.7;}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <section class="s-head pad">
+    <div class="logo">NAROO STUDIO</div>
+    <div class="label">NS-TOTE-01</div>
+  </section>
+
+  <section class="s-hero">
+    <img src="../assets/tote-hero.png" alt="내추럴 아이보리 캔버스 토트백이 석재 단 위에 놓인 모습">
+  </section>
+
+  <section class="s-title pad">
+    <div class="en">Everyday Canvas Tote</div>
+    <h1>에브리데이<br>캔버스 토트</h1>
+    <div class="buy">
+      <span class="pr">39,000원</span>
+      <span class="sku">내추럴 아이보리 / 차콜 핸들</span>
+    </div>
+  </section>
+
+  <section class="s-say pad">
+    <div class="q">매일 드는 물건에서<br><em>장식을 덜어냈습니다.</em></div>
+    <div class="by">Design Note</div>
+  </section>
+
+  <section class="s-shot">
+    <img src="../assets/tote-detail.png" alt="캔버스 조직과 손잡이 박음질, 옆면 탭이 보이는 가방 클로즈업">
+  </section>
+
+  <section class="s-feat pad">
+    <div class="label">Features</div>
+    <div class="feat"><div class="no">01</div><div class="tx">넉넉한 사각 실루엣</div></div>
+    <div class="feat"><div class="no">02</div><div class="tx">차콜 컬러의 두 손잡이</div></div>
+    <div class="feat"><div class="no">03</div><div class="tx">매일의 소지품을 담는 토트</div></div>
+  </section>
+
+  <section class="s-spec pad">
+    <div class="label">Specification</div>
+    <dl>
+      <div class="srow"><dt>제품명</dt><dd>에브리데이 캔버스 토트</dd></div>
+      <div class="srow"><dt>소재</dt><dd>면 100% 캔버스</dd></div>
+      <div class="srow"><dt>크기</dt><dd>36 × 30 × 12 cm</dd></div>
+      <div class="srow"><dt>컬러</dt><dd>내추럴 아이보리 / 차콜 핸들</dd></div>
+      <div class="srow"><dt>품번</dt><dd>NS-TOTE-01</dd></div>
+    </dl>
+  </section>
+
+  <section class="s-end pad">
+    <div class="cl">덜어낸 디자인, 넉넉한 하루.</div>
+    <div class="rule"></div>
+    <div class="logo">NAROO STUDIO</div>
+    <div class="demo">시연용 가상 상품과 가격입니다.<br>실제 주문·결제가 이루어지지 않습니다.</div>
+  </section>
+
+</div>
+</body>
+</html>

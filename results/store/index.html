@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NAROO STUDIO — 에브리데이 캔버스 토트</title>
+<meta name="description" content="NAROO STUDIO 에브리데이 캔버스 토트. 덜어낸 디자인, 넉넉한 하루. 시연용 가상 상품입니다.">
+<style>
+/* ============================================================
+   NAROO STUDIO — demo store
+   배경 #F4F1EA / 텍스트 #242823 / 차콜 #3C4139 / 강조 #9E4D38
+   외부 폰트·CDN 없음. 시스템 폰트만 사용.
+   ============================================================ */
+
+:root{
+  --paper:#F4F1EA;
+  --ink:#242823;
+  --charcoal:#3C4139;
+  --accent:#9E4D38;
+  --muted:#6E6A60;
+  --line:#D9D3C6;
+  --paper-2:#EBE6DB;
+
+  --sans:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+  --serif:"Hoefler Text",Georgia,"Times New Roman",serif;
+
+  --gut:clamp(20px,5vw,64px);
+  --maxw:1320px;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+/* .drawer 등 display 를 지정한 요소에서도 hidden 속성이 확실히 먹도록 */
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.7;
+  letter-spacing:-0.01em;
+  overflow-x:hidden;
+}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p,figure,dl,dd,ul{margin:0}
+ul{padding:0;list-style:none}
+
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+
+.wrap{max-width:var(--maxw);margin:0 auto;padding-inline:var(--gut);width:100%}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:var(--gut);top:-100px;z-index:60;background:var(--ink);color:var(--paper);padding:10px 16px;transition:top .15s}
+.skip:focus{top:12px}
+
+/* ---------- header ---------- */
+.site-head{
+  position:sticky;top:0;z-index:40;
+  background:rgba(244,241,234,.88);
+  backdrop-filter:saturate(120%) blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.head-in{
+  display:flex;align-items:center;gap:clamp(12px,3vw,40px);
+  height:68px;
+}
+.logo{
+  font-family:var(--serif);
+  font-size:clamp(14px,1.5vw,17px);
+  letter-spacing:.3em;
+  text-transform:uppercase;
+  white-space:nowrap;
+  padding-right:2px;
+}
+.badge{
+  font-size:10.5px;letter-spacing:.14em;
+  color:var(--accent);
+  border:1px solid rgba(158,77,56,.4);
+  border-radius:999px;
+  padding:3px 9px;
+  white-space:nowrap;
+  line-height:1.4;
+}
+.nav{display:flex;gap:clamp(14px,2.2vw,30px);margin-left:auto}
+.nav a{
+  font-size:11.5px;letter-spacing:.2em;color:var(--muted);
+  padding:6px 0;position:relative;
+}
+.nav a::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
+  background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .25s
+}
+.nav a:hover{color:var(--ink)}
+.nav a:hover::after{transform:scaleX(1)}
+.cart-btn{
+  display:flex;align-items:center;gap:7px;
+  font-size:11.5px;letter-spacing:.18em;
+  border:1px solid var(--ink);border-radius:999px;
+  padding:8px 15px;margin-left:clamp(10px,2vw,24px);
+  transition:background .2s,color .2s;white-space:nowrap;
+}
+.cart-btn:hover{background:var(--ink);color:var(--paper)}
+.cart-count{
+  min-width:18px;height:18px;border-radius:999px;
+  background:var(--accent);color:#fff;
+  font-size:10.5px;letter-spacing:0;line-height:18px;text-align:center;padding:0 5px;
+}
+.cart-count[data-empty="true"]{display:none}
+
+/* ---------- hero ---------- */
+.hero{
+  display:grid;
+  grid-template-columns:minmax(360px,43%) 1fr;
+  align-items:center;
+  min-height:clamp(540px,78vh,840px);
+}
+.hero-text{
+  /* 헤더 로고와 같은 좌측 기준선에 맞춘다 */
+  padding-block:clamp(48px,6vw,80px);
+  padding-left:max(var(--gut), calc((100vw - var(--maxw))/2 + var(--gut)));
+  padding-right:clamp(28px,4vw,56px);
+}
+.eyebrow{
+  font-size:11px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase;
+  display:flex;align-items:center;gap:10px;margin-bottom:clamp(20px,3vw,30px)
+}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--accent);flex:none}
+.hero-title{
+  font-size:clamp(36px,4.6vw,62px);
+  line-height:1.22;
+  letter-spacing:-0.045em;
+  font-weight:700;
+  word-break:keep-all;
+}
+.hero-title .br{display:block}
+.hero-sub{
+  margin-top:clamp(18px,2.2vw,26px);
+  color:var(--muted);
+  font-size:clamp(14px,1.15vw,16px);
+  max-width:34ch;word-break:keep-all;
+}
+.hero-cta{display:flex;align-items:center;gap:clamp(16px,2.4vw,28px);flex-wrap:wrap;margin-top:clamp(28px,3.4vw,42px)}
+.btn-line{
+  display:inline-flex;align-items:center;gap:12px;
+  font-size:12.5px;letter-spacing:.18em;
+  border-bottom:1px solid var(--ink);padding-bottom:7px;
+  transition:gap .25s,color .2s,border-color .2s;
+}
+.btn-line:hover{gap:20px;color:var(--accent);border-color:var(--accent)}
+.hero-price{font-size:13px;color:var(--muted);letter-spacing:.02em}
+.hero-media{height:100%;min-height:320px;overflow:hidden;background:var(--paper-2)}
+.hero-media img{width:100%;height:100%;object-fit:cover;object-position:50% 56%}
+
+/* ---------- section frame ---------- */
+.sec{padding-block:clamp(72px,9vw,140px)}
+.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:clamp(30px,4vw,54px)}
+.sec-no{font-family:var(--serif);font-size:12px;color:var(--accent);letter-spacing:.14em}
+.sec-title{font-size:clamp(20px,2.1vw,27px);letter-spacing:-0.03em;font-weight:700}
+.rule{height:1px;background:var(--line);border:0;margin:0}
+
+/* ---------- buy ---------- */
+.buy{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,88px);align-items:start}
+.buy-media{background:var(--paper-2);overflow:hidden;aspect-ratio:4/5}
+.buy-media img{width:100%;height:100%;object-fit:cover;object-position:50% 42%}
+.buy-panel{padding-top:clamp(0px,1.5vw,18px)}
+.p-name{font-size:clamp(25px,2.8vw,36px);letter-spacing:-0.04em;font-weight:700;line-height:1.28;word-break:keep-all}
+.p-en{font-family:var(--serif);font-size:13px;letter-spacing:.14em;color:var(--muted);margin-top:10px;text-transform:uppercase}
+.p-price{font-size:clamp(20px,2vw,25px);letter-spacing:-0.02em;margin-top:clamp(20px,2.6vw,30px);font-weight:600}
+.p-ship{font-size:12.5px;color:var(--muted);margin-top:7px}
+
+.field{margin-top:clamp(26px,3vw,38px)}
+.field-label{font-size:11px;letter-spacing:.2em;color:var(--muted);margin-bottom:12px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{
+  border:1px solid var(--line);background:transparent;
+  padding:14px 16px;text-align:left;line-height:1.45;
+  transition:border-color .2s,background .2s;
+}
+.opt:hover{border-color:var(--charcoal)}
+.opt[aria-pressed="true"]{border-color:var(--ink);background:rgba(36,40,35,.045)}
+.opt b{display:block;font-size:14px;font-weight:600;letter-spacing:-0.02em}
+.opt span{display:block;font-size:12px;color:var(--muted);margin-top:3px}
+
+.qty-row{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line)}
+.qty button{width:42px;height:44px;font-size:17px;color:var(--charcoal);transition:background .18s}
+.qty button:hover:not(:disabled){background:rgba(36,40,35,.06)}
+.qty button:disabled{opacity:.3;cursor:not-allowed}
+.qty output{width:46px;text-align:center;font-size:15px;font-variant-numeric:tabular-nums}
+.qty-note{font-size:12px;color:var(--muted)}
+
+.btn-solid{
+  width:100%;margin-top:clamp(24px,3vw,34px);
+  background:var(--ink);color:var(--paper);
+  padding:19px 20px;font-size:13px;letter-spacing:.2em;
+  transition:background .2s;
+}
+.btn-solid:hover{background:var(--accent)}
+.feat{margin-top:clamp(26px,3vw,36px);border-top:1px solid var(--line);padding-top:18px}
+.feat li{font-size:13.5px;color:var(--charcoal);padding:7px 0 7px 18px;position:relative;word-break:keep-all}
+.feat li::before{content:"";position:absolute;left:0;top:17px;width:6px;height:1px;background:var(--accent)}
+
+/* ---------- story ---------- */
+.story{background:var(--paper-2)}
+.story-q{
+  font-size:clamp(23px,3.1vw,42px);line-height:1.5;letter-spacing:-0.045em;font-weight:700;
+  max-width:19ch;word-break:keep-all;
+}
+.story-p{margin-top:clamp(22px,2.6vw,32px);color:var(--muted);max-width:46ch;font-size:clamp(14px,1.1vw,15.5px);word-break:keep-all}
+
+/* ---------- detail ---------- */
+.strip{width:100%;aspect-ratio:21/8;min-height:220px;overflow:hidden;background:var(--paper-2)}
+.strip img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.spec{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(32px,6vw,96px)}
+.spec div{display:flex;gap:16px;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding:17px 0}
+.spec dt{font-size:12px;letter-spacing:.14em;color:var(--muted);flex:none}
+.spec dd{font-size:14.5px;text-align:right;letter-spacing:-0.02em;word-break:keep-all}
+
+/* ---------- footer ---------- */
+.foot{border-top:1px solid var(--line);padding-block:clamp(40px,5vw,64px)}
+.foot-in{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-end}
+.foot small{display:block;font-size:12px;color:var(--muted);line-height:1.8;max-width:52ch;word-break:keep-all}
+.foot .logo{margin-bottom:12px}
+
+/* ---------- cart drawer ---------- */
+.scrim{position:fixed;inset:0;background:rgba(36,40,35,.42);z-index:50;opacity:0;transition:opacity .28s}
+body.cart-open .scrim,body.modal-open .scrim{opacity:1}
+.drawer{
+  position:fixed;top:0;right:0;bottom:0;z-index:55;
+  width:min(420px,100vw);
+  background:var(--paper);
+  border-left:1px solid var(--line);
+  display:flex;flex-direction:column;
+  transform:translateX(100%);transition:transform .3s ease;
+}
+body.cart-open .drawer{transform:translateX(0)}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:22px 24px;border-bottom:1px solid var(--line);flex:none}
+.drawer-head h2{font-size:14px;letter-spacing:.18em}
+.x{width:38px;height:38px;font-size:19px;line-height:1;color:var(--charcoal);transition:color .2s}
+.x:hover{color:var(--accent)}
+.drawer-body{flex:1;overflow-y:auto;padding:8px 24px}
+.empty{padding:70px 0;text-align:center;color:var(--muted);font-size:13.5px}
+.empty b{display:block;color:var(--ink);font-size:15px;font-weight:600;margin-bottom:8px;letter-spacing:-0.02em}
+.line{display:grid;grid-template-columns:72px 1fr;gap:16px;padding:22px 0;border-bottom:1px solid var(--line)}
+.line-img{aspect-ratio:4/5;overflow:hidden;background:var(--paper-2)}
+.line-img img{width:100%;height:100%;object-fit:cover}
+.line h3{font-size:14px;font-weight:600;letter-spacing:-0.02em;line-height:1.4}
+.line .opt-name{font-size:12px;color:var(--muted);margin-top:3px}
+.line-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.line .qty button{width:30px;height:30px;font-size:14px}
+.line .qty output{width:32px;font-size:13px}
+.line-price{font-size:13.5px;font-variant-numeric:tabular-nums}
+.del{font-size:11.5px;color:var(--muted);letter-spacing:.06em;border-bottom:1px solid var(--line);padding-bottom:2px;transition:color .2s,border-color .2s}
+.del:hover{color:var(--accent);border-color:var(--accent)}
+.warn{font-size:11.5px;color:var(--accent);margin-top:10px;min-height:0}
+.drawer-foot{flex:none;border-top:1px solid var(--line);padding:20px 24px 24px}
+.sum{display:flex;justify-content:space-between;font-size:13px;padding:6px 0;color:var(--muted)}
+.sum span:last-child{color:var(--ink);font-variant-numeric:tabular-nums}
+.sum.total{border-top:1px solid var(--line);margin-top:10px;padding-top:14px;font-size:15px;color:var(--ink);font-weight:600}
+.free-note{font-size:11.5px;color:var(--accent);margin-top:6px}
+.drawer-foot .btn-solid{margin-top:16px}
+.drawer-foot small{display:block;font-size:11px;color:var(--muted);text-align:center;margin-top:12px;line-height:1.6}
+
+/* ---------- modal ---------- */
+.modal{
+  position:fixed;z-index:56;left:50%;top:50%;transform:translate(-50%,-48%);
+  width:min(400px,calc(100vw - 40px));
+  background:var(--paper);border:1px solid var(--line);
+  padding:clamp(28px,5vw,40px);text-align:center;
+  opacity:0;transition:opacity .25s,transform .25s;
+}
+body.modal-open .modal{opacity:1;transform:translate(-50%,-50%)}
+.modal h2{font-size:19px;letter-spacing:-0.03em;font-weight:700}
+.modal p{font-size:13.5px;color:var(--muted);margin-top:12px;line-height:1.75;word-break:keep-all}
+.modal .mark{font-family:var(--serif);font-size:12px;letter-spacing:.2em;color:var(--accent);margin-bottom:16px}
+.modal .btn-solid{margin-top:26px}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.001ms !important;animation-duration:.001ms !important}
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:1000px){
+  .hero{grid-template-columns:1fr;min-height:0}
+  .hero-media{order:-1;aspect-ratio:16/10;height:auto;min-height:0}
+  .hero-media img{object-position:50% 54%}
+  .hero-text{padding:clamp(34px,7vw,56px) var(--gut) clamp(40px,7vw,64px)}
+  .buy{grid-template-columns:1fr;gap:clamp(28px,6vw,40px)}
+  .buy-media{aspect-ratio:1/1}
+  .spec{grid-template-columns:1fr}
+  .story-q{max-width:none}
+}
+@media (max-width:620px){
+  .nav{display:none}
+  .head-in{height:60px;gap:10px}
+  .badge{font-size:9.5px;letter-spacing:.1em;padding:3px 7px}
+  .logo{font-size:12.5px;letter-spacing:.22em}
+  .cart-btn{margin-left:auto;padding:7px 12px;font-size:11px;letter-spacing:.12em}
+  .hero-title{font-size:clamp(30px,8.6vw,40px)}
+  .opts{grid-template-columns:1fr}
+  .strip{aspect-ratio:3/2}
+  .spec dd{font-size:13.5px}
+  .drawer{width:100vw;border-left:0}
+}
+</style>
+<style>.nb-demo-context{font-family:Pretendard,"Malgun Gothic",sans-serif!important;background:#0a1c36!important;color:#fff!important;padding:13px 24px!important;display:flex!important;justify-content:space-between!important;align-items:center!important;gap:12px!important;font-size:14px!important;line-height:1.6!important;letter-spacing:0!important;word-break:keep-all!important}.nb-demo-context a{color:#b9d1ff!important;text-decoration:underline!important;white-space:nowrap!important}.nb-demo-context strong{color:white!important;font-weight:600!important}@media(max-width:600px){.nb-demo-context{display:block!important;padding:12px 18px!important;font-size:13px!important}.nb-demo-context a{display:inline-block!important;margin-top:6px!important}}</style></head>
+<body><aside class="nb-demo-context" aria-label="제작 예시 안내"><span><strong>나루브릿지 AI 제작 예시</strong> · 가상 상품이며 실제 판매하지 않습니다.</span><a href="../../index.html#outcomes">AI 서비스 시연으로 돌아가기 ↗</a></aside>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <span class="logo">Naroo Studio</span>
+    <span class="badge" aria-label="이 사이트는 가상 상품 시연입니다">가상 상품 시연</span>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#shop">SHOP</a>
+      <a href="#story">STORY</a>
+      <a href="#detail">DETAIL</a>
+    </nav>
+    <button class="cart-btn" type="button" data-testid="cart-open" aria-label="장바구니 열기" aria-haspopup="dialog">
+      CART <span class="cart-count" data-cart-count data-empty="true">0</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero" id="shop" aria-labelledby="hero-title">
+    <div class="hero-text">
+      <p class="eyebrow">NS-TOTE-01 · Everyday Canvas Tote</p>
+      <h1 class="hero-title" id="hero-title"><span class="br">덜어낸 디자인,</span><span class="br">넉넉한 하루.</span></h1>
+      <p class="hero-sub">면 100% 캔버스에 차콜 손잡이. 매일의 소지품을 담는 넉넉한 사각 실루엣의 토트입니다.</p>
+      <div class="hero-cta">
+        <a class="btn-line" href="#buy">제품 보기 <span aria-hidden="true">→</span></a>
+        <span class="hero-price">39,000원</span>
+      </div>
+    </div>
+    <figure class="hero-media">
+      <img src="../assets/tote-hero.png" alt="내추럴 아이보리 캔버스 토트백이 차콜 손잡이와 함께 석재 단 위에 놓여 있는 모습" width="1672" height="941">
+    </figure>
+  </section>
+
+  <!-- BUY -->
+  <section class="sec" id="buy" aria-labelledby="buy-title">
+    <div class="wrap">
+      <div class="buy">
+        <figure class="buy-media">
+          <img src="../assets/tote-detail.png" alt="캔버스 원단의 조직과 차콜 손잡이 박음질을 가까이에서 본 모습" width="1122" height="1402">
+        </figure>
+
+        <div class="buy-panel">
+          <h2 class="p-name" id="buy-title">에브리데이 캔버스 토트</h2>
+          <p class="p-en">Everyday Canvas Tote · NS-TOTE-01</p>
+          <p class="p-price">39,000원</p>
+          <p class="p-ship">배송비 3,000원 · 70,000원 이상 무료배송</p>
+
+          <div class="field">
+            <p class="field-label" id="opt-label">포장 선택</p>
+            <div class="opts" role="group" aria-labelledby="opt-label">
+              <button class="opt" type="button" data-option="standard" aria-pressed="true">
+                <b>기본 포장</b><span>+0원</span>
+              </button>
+              <button class="opt" type="button" data-option="gift" aria-pressed="false">
+                <b>선물 포장</b><span>+3,000원</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="field">
+            <p class="field-label" id="qty-label">수량</p>
+            <div class="qty-row">
+              <div class="qty" role="group" aria-labelledby="qty-label">
+                <button type="button" data-action="decrease" aria-label="수량 1개 줄이기">−</button>
+                <output data-qty aria-live="polite" aria-label="선택한 수량">1</output>
+                <button type="button" data-action="increase" aria-label="수량 1개 늘리기">+</button>
+              </div>
+              <span class="qty-note">최소 1개 · 최대 5개</span>
+            </div>
+          </div>
+
+          <button class="btn-solid" type="button" data-testid="add-to-cart" aria-label="선택한 옵션과 수량을 장바구니에 담기">장바구니 담기</button>
+
+          <ul class="feat">
+            <li>넉넉한 사각 실루엣</li>
+            <li>차콜 컬러의 두 손잡이</li>
+            <li>매일의 소지품을 담는 토트</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section class="sec story" id="story" aria-labelledby="story-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">01</span>
+        <h2 class="sec-title" id="story-title">STORY</h2>
+      </div>
+      <p class="story-q">하루에 필요한 것은 생각보다 많지 않습니다.</p>
+      <p class="story-p">NAROO STUDIO는 쓰임에 필요한 것만 남깁니다. 장식 대신 넉넉한 용량, 유행 대신 매일 드는 형태. 에브리데이 캔버스 토트는 그 생각을 가장 단순하게 옮긴 가방입니다.</p>
+    </div>
+  </section>
+
+  <!-- DETAIL -->
+  <section class="sec" id="detail" aria-labelledby="detail-title" style="padding-bottom:clamp(56px,7vw,110px)">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">02</span>
+        <h2 class="sec-title" id="detail-title">DETAIL</h2>
+      </div>
+    </div>
+    <figure class="strip">
+      <img src="../assets/tote-hero.png" alt="자연광이 드는 공간에 놓인 에브리데이 캔버스 토트의 전체 모습" width="1672" height="941">
+    </figure>
+    <div class="wrap" style="margin-top:clamp(40px,5vw,72px)">
+      <dl class="spec">
+        <div><dt>제품명</dt><dd>에브리데이 캔버스 토트</dd></div>
+        <div><dt>품번</dt><dd>NS-TOTE-01</dd></div>
+        <div><dt>소재</dt><dd>면 100% 캔버스</dd></div>
+        <div><dt>색상</dt><dd>내추럴 아이보리 / 차콜 핸들</dd></div>
+        <div><dt>사이즈</dt><dd>가로 36 × 세로 30 × 폭 12 cm</dd></div>
+        <div><dt>가격</dt><dd>39,000원</dd></div>
+        <div><dt>포장</dt><dd>기본 포장 +0원 / 선물 포장 +3,000원</dd></div>
+        <div><dt>배송</dt><dd>3,000원 · 70,000원 이상 무료</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <p class="logo">Naroo Studio</p>
+      <small>시연용 가상 상품과 가격입니다. 실제 주문·결제가 이루어지지 않습니다.</small>
+    </div>
+    <small>NS-TOTE-01 · 로컬 데모 화면</small>
+  </div>
+</footer>
+
+<!-- cart -->
+<div class="scrim" data-scrim hidden></div>
+
+<aside class="drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" hidden>
+  <div class="drawer-head">
+    <h2 id="cart-title">장바구니</h2>
+    <button class="x" type="button" data-cart-close aria-label="장바구니 닫기">✕</button>
+  </div>
+  <div class="drawer-body">
+    <div class="empty" data-empty-state>
+      <b>장바구니가 비어 있습니다.</b>
+      담은 상품이 없습니다. 제품을 선택해 담아 보세요.
+    </div>
+    <ul data-lines aria-label="장바구니에 담긴 상품"></ul>
+    <p class="warn" data-warn role="status" aria-live="polite"></p>
+  </div>
+  <div class="drawer-foot">
+    <div class="sum"><span>상품 금액</span><span data-subtotal>0원</span></div>
+    <div class="sum"><span>배송비</span><span data-shipping>0원</span></div>
+    <div class="sum total"><span>결제 예정 금액</span><span data-total>0원</span></div>
+    <p class="free-note" data-free-note hidden></p>
+    <button class="btn-solid" type="button" data-checkout>주문 시연</button>
+    <small>실제 주문·결제가 이루어지지 않습니다.</small>
+  </div>
+</aside>
+
+<div class="modal" id="done-modal" role="dialog" aria-modal="true" aria-labelledby="done-title" hidden>
+  <p class="mark">DEMO</p>
+  <h2 id="done-title">주문 시연이 완료되었습니다</h2>
+  <p>실제 주문·결제가 이루어지지 않습니다. 이 화면은 가상 상품으로 만든 시연용 자사몰입니다.</p>
+  <button class="btn-solid" type="button" data-modal-close>확인</button>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- 제품 사실 (product.json과 동일) ---------- */
+  var PRODUCT = {
+    name: "에브리데이 캔버스 토트",
+    price: 39000,
+    shipping: 3000,
+    freeThreshold: 70000,
+    qtyMin: 1,
+    qtyMax: 5,
+    image: "../assets/tote-detail.png",
+    options: {
+      standard: { label: "기본 포장", extra: 0 },
+      gift:     { label: "선물 포장", extra: 3000 }
+    }
+  };
+  var STORAGE_KEY = "naroo.cart.v1";
+
+  var $  = function(s,r){ return (r||document).querySelector(s); };
+  var $$ = function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+  var won = function(n){ return Number(n).toLocaleString("ko-KR") + "원"; };
+
+  /* ---------- 상태 ---------- */
+  var cart = [];          // [{option:"standard", qty:2}]
+  var selected = "standard";
+  var qty = 1;
+
+  /* ---------- 저장소 (file:// 에서 막혀도 메모리로 동작) ---------- */
+  function load(){
+    try{
+      var raw = window.localStorage.getItem(STORAGE_KEY);
+      if(!raw) return [];
+      var data = JSON.parse(raw);
+      if(!Array.isArray(data)) return [];
+      return data.filter(function(it){
+        return it && PRODUCT.options[it.option] && typeof it.qty === "number";
+      }).map(function(it){
+        return { option: it.option, qty: clamp(Math.round(it.qty), 1, PRODUCT.qtyMax) };
+      });
+    }catch(e){ return []; }
+  }
+  function save(){
+    try{ window.localStorage.setItem(STORAGE_KEY, JSON.stringify(cart)); }catch(e){ /* 메모리 상태로 계속 동작 */ }
+  }
+  function clamp(n,min,max){ return Math.min(max, Math.max(min, n)); }
+
+  /* ---------- 요소 ---------- */
+  var qtyOut    = $("[data-qty]");
+  var linesEl   = $("[data-lines]");
+  var emptyEl   = $("[data-empty-state]");
+  var warnEl    = $("[data-warn]");
+  var countEl   = $("[data-cart-count]");
+  var drawer    = $("#cart-drawer");
+  var modal     = $("#done-modal");
+  var scrim     = $("[data-scrim]");
+  var reduced   = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- 옵션 / 수량 ---------- */
+  $$("[data-option]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      selected = btn.getAttribute("data-option");
+      $$("[data-option]").forEach(function(b){
+        b.setAttribute("aria-pressed", String(b === btn));
+      });
+    });
+  });
+
+  $$(".buy-panel [data-action]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      qty = clamp(qty + (btn.getAttribute("data-action") === "increase" ? 1 : -1), PRODUCT.qtyMin, PRODUCT.qtyMax);
+      renderQty();
+    });
+  });
+  function renderQty(){
+    qtyOut.textContent = String(qty);
+    $(".buy-panel [data-action='decrease']").disabled = (qty <= PRODUCT.qtyMin);
+    $(".buy-panel [data-action='increase']").disabled = (qty >= PRODUCT.qtyMax);
+  }
+
+  /* ---------- 장바구니 ---------- */
+  function addToCart(){
+    var found = null;
+    for(var i=0;i<cart.length;i++){ if(cart[i].option === selected){ found = cart[i]; break; } }
+    var msg = "";
+    if(found){
+      var next = clamp(found.qty + qty, 1, PRODUCT.qtyMax);
+      if(next === found.qty) msg = "같은 옵션은 최대 " + PRODUCT.qtyMax + "개까지 담을 수 있습니다.";
+      else if(next < found.qty + qty) msg = "같은 옵션은 최대 " + PRODUCT.qtyMax + "개까지 담을 수 있습니다.";
+      found.qty = next;
+    }else{
+      cart.push({ option: selected, qty: qty });
+    }
+    save();
+    render(msg);
+    openCart();
+  }
+
+  function setLineQty(index, delta){
+    var item = cart[index];
+    if(!item) return;
+    var next = item.qty + delta;
+    if(next < 1){ return; }
+    if(next > PRODUCT.qtyMax){ render("같은 옵션은 최대 " + PRODUCT.qtyMax + "개까지 담을 수 있습니다."); return; }
+    item.qty = next;
+    save();
+    render("");
+  }
+
+  function removeLine(index){
+    cart.splice(index, 1);
+    save();
+    render("");
+  }
+
+  function totals(){
+    var subtotal = cart.reduce(function(sum, it){
+      return sum + (PRODUCT.price + PRODUCT.options[it.option].extra) * it.qty;
+    }, 0);
+    var shipping = (subtotal === 0 || subtotal >= PRODUCT.freeThreshold) ? 0 : PRODUCT.shipping;
+    return { subtotal: subtotal, shipping: shipping, total: subtotal + shipping };
+  }
+
+  function render(message){
+    var t = totals();
+    var units = cart.reduce(function(s,it){ return s + it.qty; }, 0);
+
+    countEl.textContent = String(units);
+    countEl.setAttribute("data-empty", String(units === 0));
+
+    linesEl.innerHTML = "";
+    emptyEl.hidden = cart.length > 0;
+
+    cart.forEach(function(item, index){
+      var opt  = PRODUCT.options[item.option];
+      var unit = PRODUCT.price + opt.extra;
+
+      var li = document.createElement("li");
+      li.className = "line";
+      li.setAttribute("data-line", item.option);
+
+      var fig = document.createElement("div");
+      fig.className = "line-img";
+      var img = document.createElement("img");
+      img.src = PRODUCT.image;
+      img.alt = "";
+      fig.appendChild(img);
+
+      var body = document.createElement("div");
+
+      var h3 = document.createElement("h3");
+      h3.textContent = PRODUCT.name;
+
+      var on = document.createElement("p");
+      on.className = "opt-name";
+      on.textContent = opt.label + (opt.extra ? " (+" + won(opt.extra) + ")" : "");
+
+      var foot = document.createElement("div");
+      foot.className = "line-foot";
+
+      var qbox = document.createElement("div");
+      qbox.className = "qty";
+      var minus = document.createElement("button");
+      minus.type = "button";
+      minus.setAttribute("data-action", "decrease");
+      minus.setAttribute("aria-label", opt.label + " 수량 1개 줄이기");
+      minus.textContent = "−";
+      minus.disabled = item.qty <= 1;
+      minus.addEventListener("click", function(){ setLineQty(index, -1); });
+
+      var out = document.createElement("output");
+      out.setAttribute("aria-label", opt.label + " 수량");
+      out.textContent = String(item.qty);
+
+      var plus = document.createElement("button");
+      plus.type = "button";
+      plus.setAttribute("data-action", "increase");
+      plus.setAttribute("aria-label", opt.label + " 수량 1개 늘리기");
+      plus.textContent = "+";
+      plus.disabled = item.qty >= PRODUCT.qtyMax;
+      plus.addEventListener("click", function(){ setLineQty(index, 1); });
+
+      qbox.appendChild(minus); qbox.appendChild(out); qbox.appendChild(plus);
+
+      var price = document.createElement("span");
+      price.className = "line-price";
+      price.textContent = won(unit * item.qty);
+
+      foot.appendChild(qbox); foot.appendChild(price);
+
+      var del = document.createElement("button");
+      del.type = "button";
+      del.className = "del";
+      del.setAttribute("data-remove", "");
+      del.setAttribute("aria-label", opt.label + " 상품 삭제");
+      del.textContent = "삭제";
+      del.addEventListener("click", function(){ removeLine(index); });
+
+      var delWrap = document.createElement("div");
+      delWrap.style.marginTop = "10px";
+      delWrap.appendChild(del);
+
+      body.appendChild(h3); body.appendChild(on); body.appendChild(foot); body.appendChild(delWrap);
+      li.appendChild(fig); li.appendChild(body);
+      linesEl.appendChild(li);
+    });
+
+    $("[data-subtotal]").textContent = won(t.subtotal);
+    $("[data-shipping]").textContent = t.shipping === 0 && t.subtotal > 0 ? "무료" : won(t.shipping);
+    $("[data-total]").textContent    = won(t.total);
+
+    var note = $("[data-free-note]");
+    if(t.subtotal > 0 && t.subtotal < PRODUCT.freeThreshold){
+      note.hidden = false;
+      note.textContent = won(PRODUCT.freeThreshold - t.subtotal) + " 더 담으면 무료배송입니다.";
+    }else if(t.subtotal >= PRODUCT.freeThreshold){
+      note.hidden = false;
+      note.textContent = "무료배송이 적용되었습니다.";
+    }else{
+      note.hidden = true;
+      note.textContent = "";
+    }
+
+    warnEl.textContent = message || "";
+    $("[data-checkout]").disabled = cart.length === 0;
+    $("[data-checkout]").style.opacity = cart.length === 0 ? ".45" : "1";
+  }
+
+  /* ---------- dialog 열고 닫기 ---------- */
+  var lastFocus = null;
+  var openDialog = null;
+
+  function show(el, bodyClass, focusEl){
+    lastFocus = document.activeElement;
+    scrim.hidden = false;
+    el.hidden = false;
+    openDialog = el;
+    /* 전환 애니메이션을 위한 강제 리플로우. rAF 에 의존하지 않는다. */
+    void el.offsetWidth;
+    document.body.classList.add(bodyClass);
+    if(focusEl) focusEl.focus();
+  }
+  function hide(el, bodyClass){
+    document.body.classList.remove(bodyClass);
+    openDialog = null;
+    var done = function(){
+      el.hidden = true;
+      if(!document.body.classList.contains("cart-open") && !document.body.classList.contains("modal-open")){
+        scrim.hidden = true;
+      }
+    };
+    if(reduced) done(); else window.setTimeout(done, 300);
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  function openCart(){ show(drawer, "cart-open", $("[data-cart-close]")); }
+  function closeCart(){ hide(drawer, "cart-open"); }
+  function openModal(){ show(modal, "modal-open", $("[data-modal-close]")); }
+  function closeModal(){ hide(modal, "modal-open"); }
+
+  $("[data-testid='cart-open']").addEventListener("click", openCart);
+  $("[data-cart-close]").addEventListener("click", closeCart);
+  $("[data-modal-close]").addEventListener("click", closeModal);
+  $("[data-testid='add-to-cart']").addEventListener("click", addToCart);
+  $("[data-checkout]").addEventListener("click", function(){
+    if(cart.length === 0) return;
+    closeCart();
+    window.setTimeout(openModal, reduced ? 0 : 260);
+  });
+  scrim.addEventListener("click", function(){
+    if(document.body.classList.contains("modal-open")) closeModal();
+    else if(document.body.classList.contains("cart-open")) closeCart();
+  });
+
+  document.addEventListener("keydown", function(e){
+    if(!openDialog) return;
+    if(e.key === "Escape"){
+      e.preventDefault();
+      if(openDialog === modal) closeModal(); else closeCart();
+      return;
+    }
+    if(e.key === "Tab"){
+      var f = $$("button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])", openDialog)
+                .filter(function(el){ return !el.disabled && el.offsetParent !== null; });
+      if(!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+      else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+    }
+  });
+
+  /* ---------- 시작 ---------- */
+  cart = load();
+  renderQty();
+  render("");
+})();
+</script>
+</body>
+</html>

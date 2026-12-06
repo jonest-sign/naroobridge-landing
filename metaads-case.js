@@ -1,0 +1,10 @@
+(()=>{
+ const data=window.NAROO_METAADS_COPY,select=document.querySelector('#metaads-copy-format'),selected={square:'A',feed:'B',story:'C'};
+ const labels={square:'정사각',feed:'피드',story:'스토리'};
+ const render=()=>{const format=select.value,variant=selected[format],copy=data[format][variant];document.querySelector('#metaads-primary').textContent=copy.primary;document.querySelector('#metaads-headline').textContent=copy.headline;document.querySelector('#metaads-cta').textContent=copy.cta;document.querySelector('.metaads-copy-label').textContent=`실제 생성 문안 · ${labels[format]} ${variant}안`;document.querySelectorAll('[data-metaads-format]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.metaadsFormat===format)));document.querySelectorAll('[data-metaads-variant]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.metaadsVariant===variant)));let note='원문 초안입니다. 제품 사실과 표현을 확인한 뒤 사용할 문안을 선택합니다.';if(format==='feed'&&variant==='A')note='원문 초안입니다. 지갑·노트·텀블러의 실제 수납 가능 여부는 제품으로 확인해야 합니다.';if(format==='feed'&&variant==='C')note='원문 초안입니다. “오래 쓰게 되는” 표현은 제공 자료로 내구성이 확인된 뜻이 아니므로 검토·수정이 필요합니다.';if(format==='story'&&variant==='A')note='원문 초안입니다. “가볍게”는 광고 표현이며, 제품 무게를 측정하거나 경량성을 확인한 결과가 아닙니다.';document.querySelector('#metaads-copy-status').textContent=note;};
+ select.addEventListener('change',render);
+ document.querySelectorAll('[data-metaads-variant]').forEach(b=>b.addEventListener('click',()=>{selected[select.value]=b.dataset.metaadsVariant;render()}));
+ document.querySelectorAll('[data-metaads-format]').forEach(b=>b.addEventListener('click',()=>{select.value=b.dataset.metaadsFormat;render();document.querySelector('#metaads-copy-panel').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}));
+ const film=document.querySelector('#metaads-film'),video=document.querySelector('#metaads-video');film.addEventListener('toggle',()=>{if(film.open&&video.preload==='none'){video.preload='metadata';video.load()}if(!film.open)video.pause()});
+ render();
+})();
