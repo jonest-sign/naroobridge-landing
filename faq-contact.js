@@ -1,5 +1,5 @@
 (() => {
-  const recipient = 'dchseo@daum.net';
+  const recipient = 'dchseo@naroobridge.com';
   const service = document.querySelector('#consultation-service');
   const labels = {both:'경영컨설팅과 AI 함께 상담', consulting:'경영컨설팅', ai:'AI 기업운영시스템'};
   const subject = () => `나루브릿지 상담 문의 — ${labels[service.value]}`;
@@ -54,7 +54,7 @@
   document.querySelector('#copy-consultation-email').addEventListener('click', () => copy(recipient, true));
   document.querySelector('#copy-consultation-summary').addEventListener('click', () => copy(message()));
   draft.addEventListener('click', () => {
-    status.textContent = '메일 앱에서 내용을 확인한 뒤 직접 보내주세요. 앱이 열리지 않으면 내용을 복사해 dchseo@daum.net으로 보내면 됩니다.';
+    status.textContent = '메일 앱에서 내용을 확인한 뒤 직접 보내주세요. 앱이 열리지 않으면 내용을 복사해 dchseo@naroobridge.com으로 보내면 됩니다.';
   });
   refresh();
 })();
